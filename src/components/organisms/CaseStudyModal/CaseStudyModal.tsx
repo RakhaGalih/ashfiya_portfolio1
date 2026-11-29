@@ -51,6 +51,10 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
 
   if (!item) return null;
 
+  const textAlign = isMobile ? "center" : "left";
+  const layoutAlign = isMobile ? "center" : "flex-start";
+  const rowJustify = isMobile ? "center" : "flex-start";
+
   return (
     <div
       role="dialog"
@@ -89,23 +93,25 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
       >
         <div
           style={{
+            position: "relative",
             background: "linear-gradient(135deg, #4a000d 0%, #2b0007 100%)",
-            padding: isMobile ? "22px 20px" : "28px 34px",
+            padding: isMobile ? "46px 20px 24px" : "28px 34px",
             color: "var(--cream)",
           }}
         >
           <HorizontalLayout
-            justify="space-between"
-            align="flex-start"
+            justify={isMobile ? "center" : "space-between"}
+            align={isMobile ? "center" : "flex-start"}
             gap={16}
             mainAxisSize="max"
           >
-            <VerticalLayout gap={8}>
-              <HorizontalLayout gap={10} align="center" wrap>
+            <VerticalLayout gap={8} align={layoutAlign} fullWidth={isMobile}>
+              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
                 <Text
                   size="overline"
                   color="gold"
                   letterSpacing="0.2em"
+                  align={textAlign}
                   style={{ textTransform: "uppercase" }}
                 >
                   {item.issueNumber} · {item.categoryLabel}
@@ -115,11 +121,17 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                 </StatusBadge>
               </HorizontalLayout>
 
-              <Text size="h2" fontFamily="serif" weight="bold" color="cream">
+              <Text
+                size="h2"
+                fontFamily="serif"
+                weight="bold"
+                color="cream"
+                align={textAlign}
+              >
                 {item.title}
               </Text>
 
-              <Text size="label" color="neutral_300">
+              <Text size="label" color="neutral_300" align={textAlign}>
                 {item.clientOrContext} · {item.timeframe}
               </Text>
             </VerticalLayout>
@@ -136,8 +148,11 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                 onClose();
               }}
               style={{
-                backgroundColor: "rgba(250, 246, 240, 0.12)",
-                border: "1px solid rgba(250, 246, 240, 0.24)",
+                position: isMobile ? "absolute" : "static",
+                top: isMobile ? 12 : undefined,
+                right: isMobile ? 12 : undefined,
+                backgroundColor: "rgba(250, 246, 240, 0.14)",
+                border: "1px solid rgba(250, 246, 240, 0.28)",
                 flexShrink: 0,
               }}
             />
@@ -223,21 +238,22 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                         }}
                       >
                         <HorizontalLayout
-                          justify="space-between"
+                          justify={isMobile ? "center" : "space-between"}
                           align="center"
-                          gap={8}
+                          gap={10}
                           wrap
                           mainAxisSize="max"
                         >
                           <Text
                             size="caption"
                             color="neutral_700"
-                            style={{ flex: "1 1 160px" }}
+                            align={textAlign}
+                            style={{ flex: isMobile ? "1 1 100%" : "1 1 160px" }}
                           >
                             {img.caption}
                           </Text>
 
-                          <HorizontalLayout gap={6} align="center">
+                          <HorizontalLayout gap={6} align="center" justify={rowJustify}>
                             {img.reelCode && (
                               <Button
                                 type="button"
@@ -306,7 +322,12 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
               boxShadow="none"
               style={{ gap: 12 }}
             >
-              <Text size="overline" color="primary" letterSpacing="0.16em">
+              <Text
+                size="overline"
+                color="primary"
+                letterSpacing="0.16em"
+                align={textAlign}
+              >
                 {item.impactHeadline}
               </Text>
               <Grid columns={isMobile ? 2 : 4} gap={14} scrollDirection="none">
@@ -315,32 +336,48 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                     key={metric.label}
                     label={metric.label}
                     value={metric.value}
+                    align={textAlign}
                   />
                 ))}
               </Grid>
             </Container>
 
             <Grid columns={isMobile ? 1 : 2} gap={22} scrollDirection="none">
-              <VerticalLayout gap={6}>
-                <Text size="overline" color="primary" letterSpacing="0.16em">
+              <VerticalLayout gap={6} align={layoutAlign}>
+                <Text
+                  size="overline"
+                  color="primary"
+                  letterSpacing="0.16em"
+                  align={textAlign}
+                >
                   CONTEXT
                 </Text>
-                <Text size="body" color="neutral_700">
+                <Text size="body" color="neutral_700" align={textAlign}>
                   {item.challenge}
                 </Text>
               </VerticalLayout>
 
-              <VerticalLayout gap={6}>
-                <Text size="overline" color="primary" letterSpacing="0.16em">
+              <VerticalLayout gap={6} align={layoutAlign}>
+                <Text
+                  size="overline"
+                  color="primary"
+                  letterSpacing="0.16em"
+                  align={textAlign}
+                >
                   WHAT I DID
                 </Text>
-                <VerticalLayout gap={6}>
+                <VerticalLayout gap={6} align={layoutAlign}>
                   {item.process.map((step, index) => (
-                    <HorizontalLayout key={step} gap={8} align="flex-start">
+                    <HorizontalLayout
+                      key={step}
+                      gap={8}
+                      align="flex-start"
+                      justify={rowJustify}
+                    >
                       <Text size="caption" weight="bold" color="primary">
                         0{index + 1}.
                       </Text>
-                      <Text size="small" color="neutral_700">
+                      <Text size="small" color="neutral_700" align={textAlign}>
                         {step}
                       </Text>
                     </HorizontalLayout>
@@ -351,8 +388,13 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
 
             <Divider color="neutral_300" />
 
-            <VerticalLayout gap={10} fullWidth>
-              <Text size="overline" color="primary" letterSpacing="0.16em">
+            <VerticalLayout gap={10} fullWidth align={layoutAlign}>
+              <Text
+                size="overline"
+                color="primary"
+                letterSpacing="0.16em"
+                align={textAlign}
+              >
                 COPY &amp; NOTES
               </Text>
               {item.copySnippets.map((snippet) => (
@@ -364,19 +406,32 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                   padding="lg"
                   flexDirection="column"
                   boxShadow="none"
+                  width="100%"
                   style={{
                     gap: 4,
-                    borderLeft: "3px solid var(--primary)",
+                    borderLeft: isMobile ? undefined : "3px solid var(--primary)",
+                    borderTop: isMobile ? "3px solid var(--primary)" : undefined,
                   }}
                 >
-                  <Text size="caption" weight="semibold" color="primary">
+                  <Text
+                    size="caption"
+                    weight="semibold"
+                    color="primary"
+                    align={textAlign}
+                  >
                     {snippet.label}
                   </Text>
-                  <Text size="subtitle" fontFamily="serif" italic color="dark">
+                  <Text
+                    size="subtitle"
+                    fontFamily="serif"
+                    italic
+                    color="dark"
+                    align={textAlign}
+                  >
                     “{snippet.text}”
                   </Text>
                   {snippet.note && (
-                    <Text size="caption" color="neutral_600">
+                    <Text size="caption" color="neutral_600" align={textAlign}>
                       {snippet.note}
                     </Text>
                   )}
@@ -384,8 +439,14 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
               ))}
             </VerticalLayout>
 
-            <HorizontalLayout justify="space-between" align="center" wrap gap={12} mainAxisSize="max">
-              <HorizontalLayout gap={6} wrap>
+            <HorizontalLayout
+              justify={isMobile ? "center" : "space-between"}
+              align="center"
+              wrap
+              gap={12}
+              mainAxisSize="max"
+            >
+              <HorizontalLayout gap={6} wrap justify={rowJustify}>
                 {item.tags.map((tag) => (
                   <Chip key={tag} label={tag} variant="default" />
                 ))}

@@ -5,10 +5,9 @@
   cursor: pointer;
   border: none;
   background-color: transparent;
-  transition: background-color 0.2s, transform 0.1s;
   padding: 0;
-  width: 100;
-  padding: 100;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
 }
 
 /* shape */
@@ -22,8 +21,7 @@
 
 /* interaction */
 .button:hover {
-  filter: brightness(0.9);
-  background-color: rgba(11, 140, 140, 0.15);
+  background-color: rgba(201, 155, 86, 0.2);
 }
 
 .button:active {

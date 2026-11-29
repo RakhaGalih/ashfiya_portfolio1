@@ -10,26 +10,26 @@ export const IconButton = ({
   variant = "rounded",
   size = 16,
   className,
+  style: customStyle,
   ...props
 }: IconButtonProps) => {
-  const paddingValue = parseInt(SPACING[padding] ?? "0", 10); // ambil angka dari "12px"
+  const paddingValue = parseInt(SPACING[padding] ?? "0", 10);
   const buttonSize = size + paddingValue * 2;
   return (
     <button
       className={[
         styles.button,
-        variant == "rounded" ? styles.rounded : styles.square,
+        variant === "rounded" ? styles.rounded : styles.square,
         className,
       ].join(" ")}
       {...props}
-      style={
-        {
-          width: buttonSize,
-          height: buttonSize,
-        } as React.CSSProperties
-      }
+      style={{
+        width: buttonSize,
+        height: buttonSize,
+        ...customStyle,
+      }}
     >
-      <Icon icon={icon} color={color} size={size}></Icon>
+      <Icon icon={icon} color={color} size={size} />
     </button>
   );
 };
