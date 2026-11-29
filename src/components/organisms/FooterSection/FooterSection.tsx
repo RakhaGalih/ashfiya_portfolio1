@@ -4,7 +4,6 @@ import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Button } from "../../atoms/controls/Button/Button";
 import { TextArea } from "../../atoms/controls/TextArea/TextArea";
-import { Container } from "../../atoms/display/Container/Container";
 import { Divider } from "../../atoms/display/Divider/Divider";
 import { Icon } from "../../atoms/display/Icon/Icon";
 import { Text } from "../../atoms/display/Text/Text";
@@ -14,6 +13,24 @@ import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import { VerticalLayout } from "../../atoms/layouts/VerticalLayout/VerticalLayout";
 import { TextField } from "../../molecules/Textfield/TextField";
 import styles from "./FooterSection.module.css";
+
+function InstagramLogo() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInLogo() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
 
 export function FooterSection() {
   const { isMobile } = useBreakpoint();
@@ -27,16 +44,16 @@ export function FooterSection() {
   const handleComposeBrief = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `[Ashfiya Portfolio] Collaboration: ${projectTopic || "Copywriting Inquiry"}`
+      `[Ashfiya Portfolio] ${projectTopic || "Copywriting Inquiry"}`
     );
     const body = encodeURIComponent(
-      `Hi Dilla (Ashfiya),\n\nName: ${senderName || "-"}\nTopic: ${projectTopic || "-"}\n\n${message || "I'd love to discuss a copywriting / content collaboration."}`
+      `Hi Dilla,\n\nName: ${senderName || "-"}\nTopic: ${projectTopic || "-"}\n\n${message || "I'd like to discuss a writing project."}`
     );
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
   const handleCopyBrief = async () => {
-    const formatted = `Hi Ashfiya! (${senderName || "Client"})\nProject: ${projectTopic || "Copywriting Collaboration"}\nNotes: ${message || "Let's collaborate!"}`;
+    const formatted = `Hi Dilla! (${senderName || "Client"})\nProject: ${projectTopic || "Copywriting"}\nNotes: ${message || "Let's collaborate."}`;
     try {
       await navigator.clipboard.writeText(formatted);
       setCopiedNotice(true);
@@ -54,12 +71,12 @@ export function FooterSection() {
       style={{
         background: "linear-gradient(180deg, #4a000d 0%, #260006 100%)",
         color: "var(--cream)",
-        padding: isMobile ? "68px 18px 32px" : "100px 32px 42px",
+        padding: isMobile ? "84px 20px 34px" : "136px 36px 48px",
       }}
     >
       <div
         className={`reveal-block ${isVisible ? "is-visible" : ""}`}
-        style={{ maxWidth: 1180, margin: "0 auto" }}
+        style={{ maxWidth: 1120, margin: "0 auto" }}
       >
         <HorizontalLayout
           justify="space-between"
@@ -74,10 +91,10 @@ export function FooterSection() {
             letterSpacing="0.24em"
             style={{ textTransform: "uppercase" }}
           >
-            05 / BACK COVER · SEALED BRIEF ENVELOPE
+            04 / CONTACT
           </Text>
           <Text size="caption" fontFamily="serif" italic color="neutral_300">
-            Open for Copywriting, Brand Storytelling &amp; Research Content
+            Bandung · Remote
           </Text>
         </HorizontalLayout>
 
@@ -85,219 +102,247 @@ export function FooterSection() {
         <div className={`reveal-rule ${isVisible ? "is-visible" : ""}`}>
           <Divider color="gold" thickness={1} />
         </div>
-        <Spacer height={isMobile ? 28 : 44} />
+        <Spacer height={isMobile ? 36 : 56} />
 
-        <Grid columns={isMobile ? 1 : 2} gap={isMobile ? 32 : 48} scrollDirection="none">
-          {/* Left Column */}
-          <VerticalLayout gap={22} justify="space-between">
-            <VerticalLayout gap={16}>
-              <Text
-                size="display"
-                fontFamily="serif"
-                weight="bold"
-                color="cream"
-                style={{ lineHeight: "1.04" }}
-              >
-                Let&apos;s turn complex insights into{" "}
-                <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
-                  words that fly.
-                </span>
-              </Text>
-
-              <Text size="body" color="neutral_300" style={{ maxWidth: 480 }}>
-                Need a Copywriter who can interrogate market data and still
-                deliver punchy, human storytelling? Break the seal and send your
-                brief.
-              </Text>
-
-              <Text size="h2" fontFamily="script" color="gold">
-                {PROFILE.motto}
-              </Text>
-            </VerticalLayout>
-
-            <Container
-              backgroundColor="primary_dark"
-              borderColor="transparent"
-              borderRadius={8}
-              padding="lg"
-              flexDirection="column"
-              boxShadow="none"
-              style={{
-                gap: 8,
-                border: "1px solid rgba(250, 246, 240, 0.16)",
-              }}
-            >
-              <Text
-                size="overline"
-                color="gold"
-                letterSpacing="0.18em"
-                style={{ textTransform: "uppercase" }}
-              >
-                COLOPHON &amp; CREDENTIALS
-              </Text>
-              <Text size="small" color="cream">
-                <strong>Writer:</strong> {PROFILE.fullName}
-              </Text>
-              <Text size="small" color="neutral_300">
-                <strong>Academic:</strong> {PROFILE.degree}
-              </Text>
-              <Text size="small" color="neutral_300">
-                <strong>Credits:</strong> {CONTACT_INFO.goodstatsLabel} ·{" "}
-                {CONTACT_INFO.instagramLabel}
-              </Text>
-            </Container>
-          </VerticalLayout>
-
-          {/* Right Column: Interactive Unfolding Envelope */}
-          <div className={styles.envelopeWrap}>
-            {!envelopeOpen ? (
+        <Grid columns={isMobile ? 1 : 2} gap={isMobile ? 36 : 64} scrollDirection="none">
+          {/* Left Column + Social Logos */}
+          <div
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
+          >
+            <VerticalLayout gap={20} justify="center">
               <div
-                className={styles.sealedCard}
-                data-cursor="OPEN"
-                onClick={() => setEnvelopeOpen(true)}
+                className="reveal-stagger"
+                style={{ ["--reveal-delay" as string]: "100ms" }}
               >
-                <div className={styles.envelopeFlap} />
-                <Spacer height={24} />
                 <Text
-                  size="overline"
-                  color="primary"
-                  letterSpacing="0.22em"
-                  align="center"
-                  style={{ textTransform: "uppercase" }}
-                >
-                  A LETTER FOR YOUR NEXT CAMPAIGN
-                </Text>
-                <div className={styles.waxSeal}>A</div>
-                <Text
-                  size="h2"
+                  size="display"
                   fontFamily="serif"
                   weight="bold"
-                  color="primary"
-                  align="center"
+                  color="cream"
+                  style={{ lineHeight: "1.06" }}
                 >
-                  Say Hi &amp; Send a Brief
+                  Got a story{" "}
+                  <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
+                    worth telling?
+                  </span>
                 </Text>
-                <Spacer height={8} />
-                <Text size="small" color="neutral_600" align="center">
-                  Tap the wax seal to unfold the collaboration letter.
-                </Text>
-                <Spacer height={18} />
-                <Button
-                  type="button"
-                  variant="primary"
-                  color="primary"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setEnvelopeOpen(true);
-                  }}
-                  style={{
-                    borderRadius: "999px",
-                    padding: "11px 26px",
-                    margin: "0 auto",
-                  }}
-                >
-                  Break the Seal →
-                </Button>
               </div>
-            ) : (
-              <div className={styles.unfoldedLetter}>
-                <HorizontalLayout
-                  justify="space-between"
-                  align="center"
-                  mainAxisSize="max"
+
+              <div
+                className="reveal-stagger"
+                style={{ ["--reveal-delay" as string]: "180ms" }}
+              >
+                <Text size="body" color="neutral_300" style={{ maxWidth: 400 }}>
+                  Open for copywriting, social campaigns, and research-backed
+                  writing.
+                </Text>
+              </div>
+
+              <div
+                className="reveal-stagger"
+                style={{ ["--reveal-delay" as string]: "250ms" }}
+              >
+                <HorizontalLayout gap={10} wrap>
+                  <a
+                    href={CONTACT_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialPill}
+                    aria-label="Instagram @dashfiya_"
+                  >
+                    <InstagramLogo />
+                    <span>{CONTACT_INFO.instagramHandle}</span>
+                  </a>
+                  <a
+                    href={CONTACT_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialPill}
+                    aria-label="LinkedIn Dilla Agustin"
+                  >
+                    <LinkedInLogo />
+                    <span>{CONTACT_INFO.linkedinLabel}</span>
+                  </a>
+                  <a
+                    href={CONTACT_INFO.goodstatsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialPill}
+                  >
+                    <Icon icon="externalLink" size={14} color="cream" />
+                    <span>{CONTACT_INFO.goodstatsLabel}</span>
+                  </a>
+                </HorizontalLayout>
+              </div>
+
+              <div
+                className="reveal-stagger"
+                style={{ ["--reveal-delay" as string]: "320ms" }}
+              >
+                <Spacer height={4} />
+                <Text size="h2" fontFamily="script" color="gold">
+                  {PROFILE.motto}
+                </Text>
+              </div>
+            </VerticalLayout>
+          </div>
+
+          {/* Right Column: 3D Flip Envelope */}
+          <div
+            className={`reveal-right ${styles.envelopeWrap}`}
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+          >
+            <div
+              className={`${styles.envelopeFlipper} ${
+                envelopeOpen ? styles.envelopeFlipperOpen : ""
+              }`}
+            >
+              {/* Front Face: Sealed Envelope */}
+              <div
+                className={`${styles.face} ${styles.frontFace}`}
+                style={{ pointerEvents: envelopeOpen ? "none" : "auto" }}
+              >
+                <div
+                  className={styles.sealedCard}
+                  data-cursor="OPEN"
+                  onClick={() => setEnvelopeOpen(true)}
                 >
-                  <VerticalLayout gap={2}>
-                    <Text
-                      size="overline"
-                      color="primary"
-                      letterSpacing="0.18em"
-                      style={{ textTransform: "uppercase" }}
-                    >
-                      COLLABORATION LETTER
-                    </Text>
+                  <div className={styles.envelopeFlap} />
+                  <Spacer height={22} />
+                  <Text
+                    size="overline"
+                    color="primary"
+                    letterSpacing="0.22em"
+                    align="center"
+                    style={{ textTransform: "uppercase" }}
+                  >
+                    SAY HI
+                  </Text>
+                  <div className={styles.waxSeal}>A</div>
+                  <Text
+                    size="h2"
+                    fontFamily="serif"
+                    weight="bold"
+                    color="primary"
+                    align="center"
+                  >
+                    Send a Brief
+                  </Text>
+                  <Spacer height={18} />
+                  <Button
+                    type="button"
+                    variant="primary"
+                    color="primary"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEnvelopeOpen(true);
+                    }}
+                    style={{
+                      borderRadius: "999px",
+                      padding: "11px 26px",
+                      margin: "0 auto",
+                    }}
+                  >
+                    Open Envelope →
+                  </Button>
+                </div>
+              </div>
+
+              {/* Back Face: Unfolded Collaboration Letter */}
+              <div
+                className={`${styles.face} ${styles.backFace}`}
+                style={{ pointerEvents: envelopeOpen ? "auto" : "none" }}
+              >
+                <div className={styles.unfoldedLetter}>
+                  <HorizontalLayout
+                    justify="space-between"
+                    align="center"
+                    mainAxisSize="max"
+                  >
                     <Text size="h3" fontFamily="serif" weight="bold" color="primary">
                       Dear Ashfiya,
                     </Text>
-                  </VerticalLayout>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    color="primary"
-                    onClick={() => setEnvelopeOpen(false)}
-                    style={{
-                      borderRadius: "999px",
-                      padding: "6px 14px",
-                    }}
-                  >
-                    Fold ↺
-                  </Button>
-                </HorizontalLayout>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      color="primary"
+                      onClick={() => setEnvelopeOpen(false)}
+                      style={{
+                        borderRadius: "999px",
+                        padding: "7px 16px",
+                      }}
+                    >
+                      Flip &amp; Fold ↺
+                    </Button>
+                  </HorizontalLayout>
 
-                <Spacer height={14} />
+                  <Spacer height={14} />
 
-                <form onSubmit={handleComposeBrief}>
-                  <VerticalLayout gap={12} fullWidth>
-                    <TextField
-                      label="From (Name or Brand)"
-                      placeholder="e.g. Raka — Creative Lead"
-                      value={senderName}
-                      onChange={(e) => setSenderName(e.target.value)}
-                      backgroundColor="white"
-                    />
-
-                    <TextField
-                      label="Project / Campaign"
-                      placeholder="e.g. F&B Social Copy, Editorial Essay, Brand Story"
-                      value={projectTopic}
-                      onChange={(e) => setProjectTopic(e.target.value)}
-                      backgroundColor="white"
-                    />
-
-                    <VerticalLayout gap={4} fullWidth>
-                      <Text size="label" weight="semibold" color="dark">
-                        Notes &amp; Target KPI
-                      </Text>
-                      <TextArea
-                        rows={4}
-                        placeholder="Share your brief, tone, or timeline..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
+                  <form onSubmit={handleComposeBrief}>
+                    <VerticalLayout gap={12} fullWidth>
+                      <TextField
+                        label="Name / Brand"
+                        placeholder="Your name"
+                        value={senderName}
+                        onChange={(e) => setSenderName(e.target.value)}
                         backgroundColor="white"
-                        fullWidth
                       />
+
+                      <TextField
+                        label="Project"
+                        placeholder="Social copy, article, brand story..."
+                        value={projectTopic}
+                        onChange={(e) => setProjectTopic(e.target.value)}
+                        backgroundColor="white"
+                      />
+
+                      <VerticalLayout gap={4} fullWidth>
+                        <Text size="label" weight="semibold" color="dark">
+                          Notes
+                        </Text>
+                        <TextArea
+                          rows={4}
+                          placeholder="Short brief or timeline..."
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          backgroundColor="white"
+                          fullWidth
+                        />
+                      </VerticalLayout>
+
+                      <HorizontalLayout gap={10} wrap align="center">
+                        <Button
+                          type="submit"
+                          variant="primary"
+                          color="primary"
+                          style={{ borderRadius: "999px", padding: "11px 22px" }}
+                        >
+                          <HorizontalLayout gap={8} align="center">
+                            <Icon icon="message" size={16} color="white" />
+                            <span>Send Email</span>
+                          </HorizontalLayout>
+                        </Button>
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          color="primary"
+                          onClick={handleCopyBrief}
+                          style={{ borderRadius: "999px", padding: "11px 18px" }}
+                        >
+                          {copiedNotice ? "Copied!" : "Copy Brief"}
+                        </Button>
+                      </HorizontalLayout>
                     </VerticalLayout>
-
-                    <HorizontalLayout gap={10} wrap align="center">
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        color="primary"
-                        style={{ borderRadius: "999px", padding: "11px 22px" }}
-                      >
-                        <HorizontalLayout gap={8} align="center">
-                          <Icon icon="message" size={16} color="white" />
-                          <span>Open Email Draft</span>
-                        </HorizontalLayout>
-                      </Button>
-
-                      <Button
-                        type="button"
-                        variant="outline"
-                        color="primary"
-                        onClick={handleCopyBrief}
-                        style={{ borderRadius: "999px", padding: "11px 18px" }}
-                      >
-                        {copiedNotice ? "Copied!" : "Copy Brief"}
-                      </Button>
-                    </HorizontalLayout>
-                  </VerticalLayout>
-                </form>
+                  </form>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </Grid>
 
-        <Spacer height={44} />
+        <Spacer height={56} />
         <Divider color="neutral_700" thickness={1} />
         <Spacer height={18} />
 
@@ -309,7 +354,7 @@ export function FooterSection() {
           mainAxisSize="max"
         >
           <Text size="caption" color="neutral_400">
-            © 2026 {PROFILE.fullName} · {PROFILE.brandTitle}
+            © 2026 {PROFILE.fullName}
           </Text>
           <Text size="caption" fontFamily="serif" italic color="gold">
             “{PROFILE.motto}”

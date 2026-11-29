@@ -1,528 +1,750 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
+  ASSETS,
   CASE_STUDIES,
-  WORK_CATEGORIES,
+  GOODSTATS_PROFILE_URL,
   type CaseStudy,
-  type WorkCategory,
 } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Button } from "../../atoms/controls/Button/Button";
+import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
 import { Container } from "../../atoms/display/Container/Container";
 import { Divider } from "../../atoms/display/Divider/Divider";
 import { Icon } from "../../atoms/display/Icon/Icon";
+import { Image } from "../../atoms/display/Image/Image";
 import { Text } from "../../atoms/display/Text/Text";
 import { Grid } from "../../atoms/layouts/Grid/grid";
 import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/HorizontalLayout";
 import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import { VerticalLayout } from "../../atoms/layouts/VerticalLayout/VerticalLayout";
-import { Chip } from "../../molecules/Chip/Chip";
-import { InfoItem } from "../../molecules/InfoItem/InfoItem";
+import { CountUpText, InfoItem } from "../../molecules/InfoItem/InfoItem";
 import { StatusBadge } from "../../molecules/StatusBadge/StatusBadge";
-import { TabBar } from "../../molecules/TabBar/TabBar";
 import styles from "./WorksSection.module.css";
 
 interface WorksSectionProps {
   onSelectCase: (item: CaseStudy) => void;
 }
 
-const HOOAPYN_REELS = [
-  {
-    id: "r1",
-    tag: "REEL HOOK",
-    title: "“My therapist said: You should chase what you love.”",
-    views: "1.7K+ views",
-    note: "Campus park toast reveal",
-  },
-  {
-    id: "r2",
-    tag: "BEST PERFORMER",
-    title: "“Toast!!” Sweet & Savory Bojongsoang",
-    views: "2.0K+ views",
-    note: "23.3K 2-week campaign",
-  },
-  {
-    id: "r3",
-    tag: "BRAND INTRO",
-    title: "“Get to Know Hooapyn!” 4-Slide Carousel",
-    views: "748 views",
-    note: "Delivery clarity + CTA",
-  },
-];
-
-const GOODSTATS_CLIPS = [
-  {
-    category: "NASIONAL · 9 MEI 2025",
-    headline:
-      "Rata-Rata Upah Buruh Indonesia Februari 2025, Sektor Mana Paling Tinggi?",
-    deck: "“Apa kabar dompet para buruh Indonesia di tahun 2025?” — BPS Rp3,09 juta/bulan.",
-  },
-  {
-    category: "MEREK & PERUSAHAAN · 15 MEI 2025",
-    headline: "Perusahaan Makanan Terbesar Indonesia: Siapa Pimpin Pasar?",
-    deck: "Berdasarkan laporan USDA, ada sekitar 8.593 produsen makanan dan minuman besar di Indonesia.",
-  },
-  {
-    category: "SOSIAL · 29 APRIL 2025",
-    headline: "Dilema Pendidikan dan Aspirasi Karier Gen Z Indonesia 2024",
-    deck: "Membaca aspirasi karier generasi muda Indonesia lewat data riset terstruktur.",
-  },
-];
+function MedalBadge({ rank }: { rank: 2 | 3 }) {
+  const isSilver = rank === 2;
+  const gradId = isSilver ? "silverMedalGrad" : "bronzeMedalGrad";
+  return (
+    <div
+      className={styles.medalHolder}
+      title={isSilver ? "Juara II (Perak)" : "Juara III (Perunggu)"}
+    >
+      <svg width="52" height="64" viewBox="0 0 52 64" fill="none">
+        <defs>
+          <linearGradient
+            id="silverMedalGrad"
+            x1="6"
+            y1="20"
+            x2="46"
+            y2="60"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="45%" stopColor="#cfd6df" />
+            <stop offset="100%" stopColor="#7f8894" />
+          </linearGradient>
+          <linearGradient
+            id="bronzeMedalGrad"
+            x1="6"
+            y1="20"
+            x2="46"
+            y2="60"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#f5cfb0" />
+            <stop offset="48%" stopColor="#c6834e" />
+            <stop offset="100%" stopColor="#7c451e" />
+          </linearGradient>
+        </defs>
+        <path d="M14 0H24L27 24H19L14 0Z" fill="#4a000d" />
+        <path d="M38 0H28L25 24H33L38 0Z" fill="#730d1f" />
+        <path d="M17 0H21L24 24H21L17 0Z" fill="#c99b56" />
+        <path d="M35 0H31L28 24H31L35 0Z" fill="#c99b56" />
+        <circle
+          cx="26"
+          cy="40"
+          r="20"
+          fill={`url(#${gradId})`}
+          stroke="#4a000d"
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="26"
+          cy="40"
+          r="15.5"
+          fill="none"
+          stroke="rgba(255,255,255,0.65)"
+          strokeWidth="1"
+        />
+        <text
+          x="26"
+          y="46"
+          textAnchor="middle"
+          fill="#2b0007"
+          fontFamily="Georgia, serif"
+          fontWeight="700"
+          fontSize="19"
+        >
+          {rank}
+        </text>
+      </svg>
+    </div>
+  );
+}
 
 export function WorksSection({ onSelectCase }: WorksSectionProps) {
   const { isMobile } = useBreakpoint();
-  const { ref, isVisible } = useScrollReveal<HTMLElement>();
-  const [activeCategory, setActiveCategory] = useState<WorkCategory>("all");
+  const { ref: headRef, isVisible: headVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: hooapynRef, isVisible: hooapynVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: goodstatsRef, isVisible: goodstatsVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: compRef, isVisible: compVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: researchRef, isVisible: researchVisible } = useScrollReveal<HTMLDivElement>();
+
   const [activeReel, setActiveReel] = useState(1);
-  const [clipIndex, setClipIndex] = useState(0);
-  const [hoveredRowId, setHoveredRowId] = useState<string | null>(null);
+  const [playingReelId, setPlayingReelId] = useState<string | null>(null);
+  const [articleIdx, setArticleIdx] = useState(0);
 
   const hooapynCase = CASE_STUDIES[0];
   const goodstatsCase = CASE_STUDIES[1];
+  const researchCases = CASE_STUDIES.slice(5);
+  const currentArticle = ASSETS.articles[articleIdx];
 
-  const archiveRows = useMemo(() => {
-    if (activeCategory === "all") {
-      return CASE_STUDIES.slice(2);
-    }
-    return CASE_STUDIES.filter((c) => c.category === activeCategory);
-  }, [activeCategory]);
-
-  const activeClip = GOODSTATS_CLIPS[clipIndex];
+  const textAlign = isMobile ? "center" : "left";
+  const layoutAlign = isMobile ? "center" : "flex-start";
+  const rowJustify = isMobile ? "center" : "flex-start";
 
   return (
     <section
       id="works"
-      ref={ref}
       style={{
         backgroundColor: "var(--cream)",
-        padding: isMobile ? "68px 18px" : "104px 32px",
+        padding: isMobile ? "84px 20px" : "136px 36px",
       }}
     >
-      <div
-        className={`reveal-block ${isVisible ? "is-visible" : ""}`}
-        style={{ maxWidth: 1180, margin: "0 auto" }}
-      >
-        <HorizontalLayout
-          justify="space-between"
-          align="center"
-          wrap
-          gap={12}
-          mainAxisSize="max"
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        {/* Header Reveal */}
+        <div
+          ref={headRef}
+          className={`reveal-block ${headVisible ? "is-visible" : ""}`}
         >
-          <Text
-            size="overline"
-            color="primary"
-            letterSpacing="0.24em"
-            style={{ textTransform: "uppercase" }}
+          <HorizontalLayout
+            justify={isMobile ? "center" : "space-between"}
+            align="center"
+            wrap
+            gap={10}
+            mainAxisSize="max"
           >
-            03 / CURATED CASE SPREADS &amp; ARCHIVE
-          </Text>
-          <Text size="caption" fontFamily="serif" italic color="neutral_600">
-            Interactive previews · Click any feature to read the full brief &amp; copy
-          </Text>
-        </HorizontalLayout>
-
-        <Spacer height={14} />
-        <div className={`reveal-rule ${isVisible ? "is-visible" : ""}`}>
-          <Divider color="primary" thickness={1.5} />
-        </div>
-        <Spacer height={32} />
-
-        {/* FEATURE SPREAD 01 — HOOAPYN (Asymmetric Left Story + Right Fanned Reels) */}
-        {activeCategory === "all" && (
-          <>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.05fr",
-                gap: isMobile ? 28 : 48,
-                alignItems: "center",
-                padding: isMobile ? "24px 0" : "24px 0 56px",
-                borderBottom: "1px solid #cbb8b4",
-              }}
+            <Text
+              size="overline"
+              color="primary"
+              letterSpacing="0.24em"
+              align={textAlign}
+              style={{ textTransform: "uppercase" }}
             >
-              <VerticalLayout gap={16}>
-                <HorizontalLayout gap={10} align="center" wrap>
-                  <Text
-                    size="overline"
-                    color="primary"
-                    letterSpacing="0.18em"
-                    style={{
-                      padding: "4px 10px",
-                      backgroundColor: "#f4e5e7",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    FEATURE 01 · F&amp;B SOCIAL COPY
-                  </Text>
-                  <StatusBadge variant="success">23.3K Engagements</StatusBadge>
-                </HorizontalLayout>
+              03 / SELECTED WORKS
+            </Text>
+            <Text
+              size="caption"
+              fontFamily="serif"
+              italic
+              color="neutral_600"
+              align={textAlign}
+            >
+              Play Reels below the phones or click any project
+            </Text>
+          </HorizontalLayout>
 
-                <Text
-                  size="h2"
-                  fontFamily="serif"
-                  weight="bold"
-                  color="dark"
-                  style={{ lineHeight: "1.15" }}
+          <Spacer height={14} />
+          <div className={`reveal-rule ${headVisible ? "is-visible" : ""}`}>
+            <Divider color="primary" thickness={1.5} />
+          </div>
+        </div>
+
+        {/* FEATURE 01 — HOOAPYN */}
+        <div
+          ref={hooapynRef}
+          className={`reveal-block ${hooapynVisible ? "is-visible" : ""}`}
+          style={{
+            display: "grid",
+            gridTemplateColumns: isMobile ? "1fr" : "0.88fr 1.12fr",
+            gap: isMobile ? 32 : 48,
+            alignItems: "center",
+            padding: isMobile ? "44px 0" : "72px 0",
+            borderBottom: "1px solid #cbb8b4",
+          }}
+        >
+          <div
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
+          >
+            <VerticalLayout gap={18} align={layoutAlign}>
+              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
+                <Text size="overline" color="primary" letterSpacing="0.18em">
+                  01 · SOCIAL COPY
+                </Text>
+                <StatusBadge variant="success">
+                  {hooapynCase.badgeText}
+                </StatusBadge>
+              </HorizontalLayout>
+
+              <Text
+                size="h1"
+                fontFamily="serif"
+                weight="bold"
+                color="dark"
+                align={textAlign}
+              >
+                {hooapynCase.title}
+              </Text>
+
+              <Text
+                size="body"
+                color="neutral_700"
+                align={textAlign}
+                style={{ maxWidth: 420 }}
+              >
+                {hooapynCase.summary}
+              </Text>
+
+              <Grid columns={2} gap={18} scrollDirection="none">
+                <InfoItem
+                  label="2-Week Engagements"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={23.3}
+                      decimals={1}
+                      suffix="K"
+                      active={hooapynVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Content Produced"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={10}
+                      prefix="> "
+                      suffix=" Pieces"
+                      active={hooapynVisible}
+                    />
+                  }
+                />
+              </Grid>
+
+              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
+                <Button
+                  variant="primary"
+                  color="primary"
+                  onClick={() => onSelectCase(hooapynCase)}
+                  style={{ borderRadius: "999px", padding: "11px 24px" }}
                 >
-                  {hooapynCase.title}
-                </Text>
+                  <HorizontalLayout gap={8} align="center">
+                    <span>View Case</span>
+                    <Icon icon="arrowRight" size={15} color="white" />
+                  </HorizontalLayout>
+                </Button>
 
-                <Text size="body" color="neutral_700">
-                  {hooapynCase.summary}
-                </Text>
+                <a
+                  href="https://www.instagram.com/reel/DfTV3NLz_FQ/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.outlineLinkBtn}
+                >
+                  Open Instagram ↗
+                </a>
+              </HorizontalLayout>
+            </VerticalLayout>
+          </div>
 
-                <Grid columns={2} gap={14} scrollDirection="none">
-                  <InfoItem label="2-Week Surge" value="23.3K Engagements" />
-                  <InfoItem label="30-Day Reach" value="23.2K Views" />
-                </Grid>
-
-                <HorizontalLayout gap={12} align="center" wrap>
-                  <div data-cursor="READ">
-                    <Button
-                      variant="primary"
-                      color="primary"
-                      onClick={() => onSelectCase(hooapynCase)}
-                      style={{ borderRadius: "999px", padding: "11px 24px" }}
-                    >
-                      <HorizontalLayout gap={8} align="center">
-                        <span>Open Hooapyn Case</span>
-                        <Icon icon="arrowRight" size={15} color="white" />
-                      </HorizontalLayout>
-                    </Button>
-                  </div>
-                  <Text size="caption" fontFamily="serif" italic color="neutral_600">
-                    Hover or tap the cards on the right →
-                  </Text>
-                </HorizontalLayout>
-              </VerticalLayout>
-
-              {/* Interactive 3-Card Fanned Reel Deck */}
-              <div className={styles.fanContainer}>
-                {HOOAPYN_REELS.map((reel, idx) => {
-                  const posClass =
-                    idx === 0
-                      ? styles.fanCardLeft
-                      : idx === 1
-                        ? styles.fanCardCenter
-                        : styles.fanCardRight;
+          {/* Fanned Smartphone Mockups on Desktop / Centered Single Phone Switcher on Mobile */}
+          <div
+            className={`reveal-right ${styles.fanContainer}`}
+            style={{ ["--reveal-delay" as string]: "260ms" }}
+          >
+            {isMobile && (
+              <HorizontalLayout gap={8} justify="center" wrap>
+                {ASSETS.sosmed.slice(0, 3).map((post, idx) => {
+                  const selected = activeReel === idx;
                   return (
-                    <div
-                      key={reel.id}
-                      data-cursor="OPEN"
-                      className={`${styles.fanCard} ${posClass} ${
-                        activeReel === idx ? styles.fanCardActive : ""
-                      }`}
-                      onMouseEnter={() => setActiveReel(idx)}
-                      onClick={() => onSelectCase(hooapynCase)}
+                    <button
+                      key={post.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveReel(idx);
+                        setPlayingReelId(null);
+                      }}
+                      style={{
+                        padding: "7px 14px",
+                        borderRadius: "999px",
+                        backgroundColor: selected ? "#4a000d" : "#faf6f0",
+                        color: selected ? "#faf6f0" : "#4a000d",
+                        border: "1.5px solid #4a000d",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        transition: "all 0.25s ease",
+                      }}
                     >
-                      <VerticalLayout gap={8}>
-                        <Text
-                          size="overline"
-                          color="gold"
-                          letterSpacing="0.16em"
-                        >
-                          {reel.tag}
-                        </Text>
-                        <Text
-                          size="h4"
-                          fontFamily="serif"
-                          italic
-                          color="cream"
-                          style={{ lineHeight: "1.35" }}
-                        >
-                          {reel.title}
-                        </Text>
-                      </VerticalLayout>
-
-                      <VerticalLayout gap={4}>
-                        <Divider color="neutral_700" thickness={1} />
-                        <Spacer height={6} />
-                        <Text size="small" weight="bold" color="gold">
-                          {reel.views}
-                        </Text>
-                        <Text size="caption" color="neutral_300">
-                          {reel.note}
-                        </Text>
-                      </VerticalLayout>
-                    </div>
+                      Reel 0{idx + 1}
+                    </button>
                   );
                 })}
-              </div>
-            </div>
+              </HorizontalLayout>
+            )}
 
-            {/* FEATURE SPREAD 02 — GOODSTATS (Left Interactive Newspaper Deck + Right Editorial Story) */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "1.02fr 1fr",
-                gap: isMobile ? 28 : 48,
-                alignItems: "center",
-                padding: isMobile ? "32px 0" : "56px 0",
-                borderBottom: "1px solid #cbb8b4",
-              }}
-            >
-              {/* Interactive Cycling GoodStats Press Clipping */}
-              <div
-                className={styles.clippingStack}
-                data-cursor="CYCLE"
-                onClick={() =>
-                  setClipIndex((prev) => (prev + 1) % GOODSTATS_CLIPS.length)
-                }
-              >
-                <div className={styles.clippingCard}>
-                  <HorizontalLayout
-                    justify="space-between"
-                    align="center"
-                    mainAxisSize="max"
-                  >
-                    <Text
-                      size="overline"
-                      color="primary"
-                      letterSpacing="0.18em"
-                    >
-                      GOODSTATS CLIPPING 0{clipIndex + 1} / 03
-                    </Text>
-                    <Text size="caption" color="neutral_600">
-                      Click card to flip clipping ↻
-                    </Text>
-                  </HorizontalLayout>
+            {ASSETS.sosmed.slice(0, 3).map((post, idx) => {
+              if (isMobile && activeReel !== idx) return null;
+              const colPosClass =
+                idx === 0
+                  ? styles.phoneColLeft
+                  : idx === 1
+                    ? styles.phoneColCenter
+                    : styles.phoneColRight;
+              const isPlaying = playingReelId === post.id;
 
-                  <Spacer height={14} />
-
-                  <Text
-                    size="overline"
-                    color="neutral_600"
-                    letterSpacing="0.14em"
-                  >
-                    {activeClip.category}
-                  </Text>
-                  <Spacer height={8} />
-                  <Text
-                    key={activeClip.headline}
-                    size="h3"
-                    fontFamily="serif"
-                    weight="bold"
-                    color="dark"
-                    style={{
-                      lineHeight: "1.25",
-                      animation: "fadeIn 0.24s ease-out",
-                    }}
-                  >
-                    “{activeClip.headline}”
-                  </Text>
-                  <Spacer height={12} />
-                  <Text size="small" color="neutral_700">
-                    {activeClip.deck}
-                  </Text>
-
-                  <Spacer height={16} />
-                  <HorizontalLayout gap={6}>
-                    {GOODSTATS_CLIPS.map((c, idx) => (
-                      <span
-                        key={c.headline}
-                        style={{
-                          width: idx === clipIndex ? 24 : 8,
-                          height: 6,
-                          borderRadius: 999,
-                          backgroundColor:
-                            idx === clipIndex ? "#4a000d" : "#cbb8b4",
-                          transition: "width 0.25s ease",
-                        }}
-                      />
-                    ))}
-                  </HorizontalLayout>
-                </div>
-              </div>
-
-              <VerticalLayout gap={16}>
-                <HorizontalLayout gap={10} align="center" wrap>
-                  <Text
-                    size="overline"
-                    color="primary"
-                    letterSpacing="0.18em"
-                    style={{
-                      padding: "4px 10px",
-                      backgroundColor: "#f4e5e7",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    FEATURE 02 · DATA JOURNALISM
-                  </Text>
-                  <StatusBadge variant="success">Top 3 Best Intern</StatusBadge>
-                </HorizontalLayout>
-
-                <Text
-                  size="h2"
-                  fontFamily="serif"
-                  weight="bold"
-                  color="dark"
-                  style={{ lineHeight: "1.15" }}
+              return (
+                <div
+                  key={post.id}
+                  className={`${styles.phoneColumn} ${colPosClass} ${
+                    activeReel === idx ? styles.phoneColActive : ""
+                  } ${isPlaying ? styles.phoneColPlaying : ""}`}
+                  onMouseEnter={() => setActiveReel(idx)}
                 >
-                  {goodstatsCase.title}
-                </Text>
-
-                <Text size="body" color="neutral_700">
-                  {goodstatsCase.summary}
-                </Text>
-
-                <Grid columns={3} gap={12} scrollDirection="none">
-                  <InfoItem label="Articles" value="80 Pieces" />
-                  <InfoItem label="Readership" value="70K+ Readers" />
-                  <InfoItem label="Peak Story" value="14K Views" />
-                </Grid>
-
-                <div>
-                  <Button
-                    variant="outline"
-                    color="primary"
-                    onClick={() => onSelectCase(goodstatsCase)}
-                    style={{ borderRadius: "999px", padding: "11px 24px" }}
+                  <div
+                    className={styles.phoneFrame}
+                    data-cursor="OPEN"
+                    onClick={() => onSelectCase(hooapynCase)}
                   >
-                    <HorizontalLayout gap={8} align="center">
-                      <span>Inspect GoodStats Case</span>
-                      <Icon icon="arrowRight" size={15} color="primary" />
-                    </HorizontalLayout>
-                  </Button>
+                    <div className={styles.phoneScreen}>
+                      <div className={styles.dynamicIsland} />
+
+                      {isPlaying && post.reelCode ? (
+                        <iframe
+                          title={post.hook}
+                          src={`https://www.instagram.com/reel/${post.reelCode}/embed/`}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            border: "none",
+                            backgroundColor: "#140507",
+                          }}
+                          allow="autoplay; encrypted-media; picture-in-picture"
+                          allowFullScreen
+                        />
+                      ) : (
+                        <Image
+                          src={post.src}
+                          alt={post.hook}
+                          width="100%"
+                          height="100%"
+                          fit="cover"
+                          skeleton={false}
+                        />
+                      )}
+
+                      <div className={styles.homeIndicator} />
+                    </div>
+                  </div>
+
+                  {/* Play Button BELOW Phone */}
+                  <div className={styles.phoneActions}>
+                    {post.reelCode && (
+                      <button
+                        type="button"
+                        className={styles.playUnderBtn}
+                        onClick={() =>
+                          setPlayingReelId(isPlaying ? null : post.id)
+                        }
+                      >
+                        {isPlaying ? "■ Stop" : "▶ Play Reel"}
+                      </button>
+                    )}
+                    {post.igUrl && (
+                      <a
+                        href={post.igUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.igLinkPill}
+                      >
+                        IG ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </VerticalLayout>
-            </div>
-          </>
-        )}
-
-        <Spacer height={48} />
-
-        {/* ARCHIVE INDEX HEADER + TABBAR FILTER */}
-        <HorizontalLayout
-          justify="space-between"
-          align={isMobile ? "flex-start" : "flex-end"}
-          wrap
-          gap={20}
-          mainAxisSize="max"
-        >
-          <VerticalLayout gap={6}>
-            <Text size="h2" fontFamily="serif" weight="bold" color="primary">
-              The Complete Editorial Index
-            </Text>
-            <Text size="small" color="neutral_600">
-              Hover any row for a live snapshot, or click to open the full case
-              study.
-            </Text>
-          </VerticalLayout>
-
-          <div style={{ width: isMobile ? "100%" : "auto" }}>
-            <TabBar<WorkCategory>
-              active={activeCategory}
-              onChange={setActiveCategory}
-              tabs={WORK_CATEGORIES}
-              placeholder="Filter Works by Discipline"
-            />
+              );
+            })}
           </div>
-        </HorizontalLayout>
+        </div>
 
-        <Spacer height={24} />
-
-        {/* KINETIC EDITORIAL INDEX LIST */}
-        <Container
-          backgroundColor="transparent"
-          borderColor="transparent"
-          borderWidth={0}
-          boxShadow="none"
-          padding="none"
-          flexDirection="column"
-          style={{ borderTop: "1.5px solid #4a000d" }}
+        {/* FEATURE 02 — GOODSTATS */}
+        <div
+          ref={goodstatsRef}
+          className={`reveal-block ${goodstatsVisible ? "is-visible" : ""}`}
+          style={{
+            display: "grid",
+            gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr",
+            gap: isMobile ? 32 : 56,
+            alignItems: "center",
+            padding: isMobile ? "44px 0" : "72px 0",
+            borderBottom: "1px solid #cbb8b4",
+          }}
         >
-          {archiveRows.map((item) => (
+          <div
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
+          >
             <div
-              key={item.id}
-              data-cursor="READ"
-              className={styles.indexRow}
-              onMouseEnter={() => setHoveredRowId(item.id)}
-              onMouseLeave={() => setHoveredRowId(null)}
-              onClick={() => onSelectCase(item)}
+              className={styles.articleCard}
+              data-cursor="FLIP"
+              onClick={() =>
+                setArticleIdx((prev) => (prev + 1) % ASSETS.articles.length)
+              }
             >
               <HorizontalLayout
                 justify="space-between"
-                align={isMobile ? "flex-start" : "center"}
-                wrap
-                gap={16}
+                align="center"
                 mainAxisSize="max"
+                gap={8}
               >
-                <VerticalLayout gap={4} style={{ maxWidth: 640 }}>
-                  <HorizontalLayout gap={10} align="center" wrap>
+                <Text size="overline" color="primary" letterSpacing="0.16em">
+                  CLIP 0{articleIdx + 1} / 0{ASSETS.articles.length}
+                </Text>
+
+                <button
+                  type="button"
+                  className={styles.flipPillBtn}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setArticleIdx((prev) => (prev + 1) % ASSETS.articles.length);
+                  }}
+                >
+                  Click to Flip Clip ↻
+                </button>
+              </HorizontalLayout>
+
+              <Spacer height={14} />
+
+              <div
+                key={currentArticle.src}
+                className={styles.articlePortraitStage}
+                style={{ animation: "fadeIn 0.25s ease-out" }}
+              >
+                <Image
+                  src={currentArticle.src}
+                  alt={currentArticle.title}
+                  width="100%"
+                  height="100%"
+                  fit="contain"
+                  skeleton={false}
+                />
+              </div>
+
+              <Spacer height={14} />
+              <Text size="caption" color="neutral_700" align="center">
+                {currentArticle.caption}
+              </Text>
+              <Spacer height={8} />
+              <div style={{ textAlign: "center" }}>
+                <ClickableText
+                  size="caption"
+                  weight="semibold"
+                  color="primary"
+                  href={currentArticle.url}
+                  target="_blank"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Visit Dilla on GoodStats ↗
+                </ClickableText>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="reveal-right"
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+          >
+            <VerticalLayout gap={18} align={layoutAlign}>
+              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
+                <Text size="overline" color="primary" letterSpacing="0.18em">
+                  02 · DATA JOURNALISM
+                </Text>
+                <StatusBadge variant="success">
+                  {goodstatsCase.badgeText}
+                </StatusBadge>
+              </HorizontalLayout>
+
+              <Text
+                size="h1"
+                fontFamily="serif"
+                weight="bold"
+                color="dark"
+                align={textAlign}
+              >
+                {goodstatsCase.title}
+              </Text>
+
+              <Text
+                size="body"
+                color="neutral_700"
+                align={textAlign}
+                style={{ maxWidth: 440 }}
+              >
+                {goodstatsCase.summary}
+              </Text>
+
+              <Grid columns={3} gap={14} scrollDirection="none">
+                <InfoItem
+                  label="Published"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={80}
+                      suffix=" Articles"
+                      active={goodstatsVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Readers"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={70}
+                      suffix="K+"
+                      active={goodstatsVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Peak Views"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={14}
+                      suffix="K"
+                      active={goodstatsVisible}
+                    />
+                  }
+                />
+              </Grid>
+
+              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
+                <Button
+                  variant="primary"
+                  color="primary"
+                  onClick={() => onSelectCase(goodstatsCase)}
+                  style={{ borderRadius: "999px", padding: "11px 24px" }}
+                >
+                  <HorizontalLayout gap={8} align="center">
+                    <span>View Case &amp; Full Images</span>
+                    <Icon icon="arrowRight" size={15} color="white" />
+                  </HorizontalLayout>
+                </Button>
+
+                <a
+                  href={GOODSTATS_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.outlineLinkBtn}
+                >
+                  GoodStats Profile ↗
+                </a>
+              </HorizontalLayout>
+            </VerticalLayout>
+          </div>
+        </div>
+
+        {/* FEATURE 03 — COMPETITIONS */}
+        <div
+          ref={compRef}
+          className={`reveal-block ${compVisible ? "is-visible" : ""}`}
+          style={{ padding: isMobile ? "44px 0" : "72px 0" }}
+        >
+          <HorizontalLayout
+            justify={isMobile ? "center" : "space-between"}
+            align={isMobile ? "center" : "baseline"}
+            wrap
+            gap={10}
+            mainAxisSize="max"
+          >
+            <div
+              className="reveal-stagger"
+              style={{ ["--reveal-delay" as string]: "60ms" }}
+            >
+              <Text
+                size="h2"
+                fontFamily="serif"
+                weight="bold"
+                color="primary"
+                align={textAlign}
+              >
+                Competitions
+              </Text>
+            </div>
+            <div
+              className="reveal-stagger"
+              style={{ ["--reveal-delay" as string]: "140ms" }}
+            >
+              <Text size="caption" color="neutral_600" align={textAlign}>
+                2 Silver Medals · 1 Bronze Medal
+              </Text>
+            </div>
+          </HorizontalLayout>
+
+          <Spacer height={32} />
+
+          <Grid columns={isMobile ? 1 : 3} gap={24} scrollDirection="none">
+            {ASSETS.competitions.map((comp, idx) => {
+              const matchedCase = CASE_STUDIES.find((c) => c.id === comp.id);
+              const rotation = idx === 0 ? "-1.5deg" : idx === 1 ? "1deg" : "-1deg";
+              return (
+                <div
+                  key={comp.id}
+                  className="reveal-stagger"
+                  style={{ ["--reveal-delay" as string]: `${180 + idx * 170}ms` }}
+                >
+                  <div
+                    data-cursor="OPEN"
+                    className={styles.polaroidCard}
+                    style={{ transform: isMobile ? "none" : `rotate(${rotation})` }}
+                    onClick={() => matchedCase && onSelectCase(matchedCase)}
+                  >
+                    <MedalBadge rank={comp.rank} />
+
+                    <div
+                      style={{
+                        width: "100%",
+                        aspectRatio: "4 / 4",
+                        overflow: "hidden",
+                        borderRadius: "2px",
+                        backgroundColor: "#f2ebe0",
+                      }}
+                    >
+                      <Image
+                        src={comp.src}
+                        alt={comp.title}
+                        width="100%"
+                        height="100%"
+                        fit="cover"
+                        objectPosition="center 22%"
+                        skeleton={false}
+                      />
+                    </div>
+                    <Spacer height={12} />
+                    <Text
+                      size="overline"
+                      color="primary"
+                      letterSpacing="0.14em"
+                      align={textAlign}
+                    >
+                      {comp.medalLabel} · {comp.award}
+                    </Text>
+                    <Spacer height={4} />
+                    <Text
+                      size="h4"
+                      fontFamily="serif"
+                      weight="bold"
+                      color="dark"
+                      align={textAlign}
+                    >
+                      {comp.title}
+                    </Text>
+                    <Spacer height={4} />
+                    <Text size="caption" color="neutral_600" align={textAlign}>
+                      {comp.caption}
+                    </Text>
+                  </div>
+                </div>
+              );
+            })}
+          </Grid>
+        </div>
+
+        {/* RESEARCH & KPI SYSTEM */}
+        <div
+          ref={researchRef}
+          className={`reveal-block ${researchVisible ? "is-visible" : ""}`}
+        >
+          <Spacer height={16} />
+          <div
+            className="reveal-stagger"
+            style={{ ["--reveal-delay" as string]: "60ms" }}
+          >
+            <Text
+              size="overline"
+              color="primary"
+              letterSpacing="0.2em"
+              align={textAlign}
+            >
+              ACADEMIC &amp; ORGANIZATION
+            </Text>
+          </div>
+          <Spacer height={12} />
+
+          <Container
+            backgroundColor="transparent"
+            borderColor="transparent"
+            borderWidth={0}
+            boxShadow="none"
+            padding="none"
+            flexDirection="column"
+            style={{ borderTop: "1.5px solid #4a000d" }}
+          >
+            {researchCases.map((item, idx) => (
+              <div
+                key={item.id}
+                data-cursor="READ"
+                className={`reveal-stagger ${styles.indexRow}`}
+                style={{ ["--reveal-delay" as string]: `${160 + idx * 180}ms` }}
+                onClick={() => onSelectCase(item)}
+              >
+                <HorizontalLayout
+                  justify={isMobile ? "center" : "space-between"}
+                  align="center"
+                  wrap
+                  gap={14}
+                  mainAxisSize="max"
+                >
+                  <VerticalLayout gap={4} align={layoutAlign}>
                     <Text
                       size="overline"
                       color="primary"
                       className={styles.rowSubtle}
                       letterSpacing="0.16em"
+                      align={textAlign}
                     >
-                      {item.issueNumber} · {item.categoryLabel}
+                      {item.issueNumber} · {item.clientOrContext}
                     </Text>
                     <Text
-                      size="caption"
-                      color="neutral_600"
-                      className={styles.rowSubtle}
+                      size="h3"
+                      fontFamily="serif"
+                      weight="bold"
+                      color="dark"
+                      className={styles.rowMain}
+                      align={textAlign}
                     >
-                      {item.timeframe}
+                      {item.title}
                     </Text>
+                  </VerticalLayout>
+
+                  <HorizontalLayout gap={12} align="center" justify={rowJustify}>
+                    <StatusBadge variant={item.badgeVariant}>
+                      {item.badgeText}
+                    </StatusBadge>
+                    <Icon icon="arrowRight" size={16} color="primary" />
                   </HorizontalLayout>
-
-                  <Text
-                    size="h3"
-                    fontFamily="serif"
-                    weight="bold"
-                    color="dark"
-                    className={styles.rowMain}
-                  >
-                    {item.title}
-                  </Text>
-
-                  <Text
-                    size="small"
-                    color="neutral_600"
-                    className={styles.rowSubtle}
-                  >
-                    {item.clientOrContext} — {item.impactHeadline}
-                  </Text>
-                </VerticalLayout>
-
-                <HorizontalLayout gap={12} align="center">
-                  <StatusBadge variant={item.badgeVariant}>
-                    {item.badgeText}
-                  </StatusBadge>
-                  <Chip label="Open →" variant="default" />
                 </HorizontalLayout>
-              </HorizontalLayout>
-
-              {/* Floating Preview Card on Desktop Hover */}
-              {hoveredRowId === item.id && !isMobile && (
-                <div className={styles.hoverFloatCard}>
-                  <Text
-                    size="overline"
-                    color="primary"
-                    letterSpacing="0.14em"
-                  >
-                    QUICK PREVIEW
-                  </Text>
-                  <Spacer height={6} />
-                  <Text
-                    size="small"
-                    fontFamily="serif"
-                    italic
-                    color="dark"
-                    style={{ lineHeight: "1.4" }}
-                  >
-                    {item.summary}
-                  </Text>
-                  <Spacer height={10} />
-                  <Text size="caption" weight="bold" color="primary">
-                    {item.metrics[0]?.label}: {item.metrics[0]?.value}
-                  </Text>
-                </div>
-              )}
-            </div>
-          ))}
-        </Container>
+              </div>
+            ))}
+          </Container>
+        </div>
       </div>
     </section>
   );

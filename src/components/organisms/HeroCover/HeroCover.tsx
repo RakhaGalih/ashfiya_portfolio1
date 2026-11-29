@@ -1,6 +1,5 @@
 import { useState } from "react";
-import ashfiyaPortrait from "../../../assets/photos/ASHFIYA's Photo.png";
-import { PROFILE } from "../../../data/portfolioData";
+import { ASSETS, PROFILE } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { Button } from "../../atoms/controls/Button/Button";
 import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
@@ -17,19 +16,17 @@ import styles from "./HeroCover.module.css";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
+  { label: "Craft", href: "#process" },
   { label: "Works", href: "#works" },
-  { label: "Playground", href: "#playground" },
   { label: "Contact", href: "#contact" },
 ];
 
 const MARQUEE_TOKENS = [
   "80 Published Articles",
-  "70K+ GoodStats Readers",
-  "23.3K F&B Engagements in 2 Weeks",
+  "70K+ Readers",
+  "23.3K F&B Engagements",
   "Top 3 Best Intern",
-  "3x National Competition Podiums",
-  "S-2 Manajemen Telkom University",
+  "3x National Podiums",
   "Terbang, Bebas dan Lepas",
 ];
 
@@ -79,7 +76,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
             </Text>
 
             {!isMobile ? (
-              <HorizontalLayout gap={30} align="center">
+              <HorizontalLayout gap={34} align="center">
                 {NAV_ITEMS.map((item) => (
                   <ClickableText
                     key={item.href}
@@ -148,7 +145,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
             justify="space-between"
             align="center"
             mainAxisSize="max"
-            style={{ maxWidth: 960, marginBottom: 14 }}
+            style={{ maxWidth: 940, marginBottom: 18 }}
           >
             <Text
               size="overline"
@@ -164,7 +161,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
               letterSpacing="0.18em"
               style={{ textTransform: "uppercase" }}
             >
-              S-2 Manajemen · Telkom University
+              {PROFILE.degree}
             </Text>
           </HorizontalLayout>
 
@@ -192,24 +189,23 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.45}px, 0)`,
               }}
             >
-              {/* Playful Tilted Motto Note Card (Left) */}
+              {/* Tilted Motto Stamp (Left) */}
               <div
                 className={styles.floatingStickerLeft}
                 data-cursor="MOTTO"
                 onClick={() => scrollToSection("#about")}
                 style={{
-                  transform: `translate3d(${-tilt.x * 0.7}px, ${-tilt.y * 0.6}px, 0) rotate(-7deg)`,
+                  transform: `translate3d(${-tilt.x * 0.7}px, ${-tilt.y * 0.6}px, 0) rotate(-6deg)`,
                 }}
               >
                 <Text
                   size="overline"
                   color="primary"
                   letterSpacing="0.18em"
-                  style={{ textTransform: "uppercase" }}
+                  style={{ textTransform: "uppercase", marginBottom: 4 }}
                 >
-                  EDITOR&apos;S CREDO
+                  MOTTO
                 </Text>
-                <Spacer height={4} />
                 <Text size="h4" fontFamily="serif" italic weight="bold" color="primary">
                   “{PROFILE.motto}”
                 </Text>
@@ -247,14 +243,6 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 </div>
               </div>
 
-              {/* Sassy Margin Callout (Bottom Right) */}
-              <div className={styles.sassySideNote}>
-                <Text size="caption" fontFamily="serif" italic color="cream">
-                  Allergic to fluffy buzzwords. Obsessed with insights that
-                  actually convert.
-                </Text>
-              </div>
-
               {/* Portrait Arch Frame */}
               <div
                 className={`${styles.portraitArch} ${
@@ -262,7 +250,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 }`}
               >
                 <Image
-                  src={ashfiyaPortrait}
+                  src={ASSETS.portrait}
                   alt="Portrait of Dilla Agustin Nurul Ashfiya, Copywriter"
                   width="100%"
                   height="100%"
@@ -300,66 +288,42 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
             </div>
           </Stack>
 
-          <Spacer height={20} />
+          <Spacer height={24} />
 
-          <VerticalLayout gap={16} align="center" style={{ maxWidth: 640 }}>
-            <Text
-              size="subtitle"
-              fontFamily="serif"
-              italic
-              color="cream"
-              align="center"
-              style={{ opacity: 0.94 }}
-            >
-              {PROFILE.editorialLead}
+          <div
+            className={styles.mobileMottoPill}
+            onClick={() => scrollToSection("#about")}
+          >
+            <Text size="caption" fontFamily="serif" italic weight="bold" color="primary">
+              “{PROFILE.motto}”
             </Text>
+          </div>
 
-            <HorizontalLayout gap={14} wrap justify="center" align="center">
-              <div data-cursor="READ">
-                <Button
-                  variant="outline"
-                  color="primary"
-                  onClick={() => scrollToSection("#works")}
-                  style={{
-                    backgroundColor: "#faf6f0",
-                    color: "#4a000d",
-                    border: "1px solid #faf6f0",
-                    borderRadius: "999px",
-                    padding: "12px 28px",
-                  }}
-                >
-                  <HorizontalLayout gap={8} align="center">
-                    <span>Read Selected Works</span>
-                    <Icon icon="ArrowDown" size={16} color="primary" />
-                  </HorizontalLayout>
-                </Button>
-              </div>
-
-              <div data-cursor="PLAY">
-                <Button
-                  variant="outline"
-                  color="cream"
-                  onClick={() => scrollToSection("#playground")}
-                  style={{
-                    backgroundColor: "transparent",
-                    color: "#faf6f0",
-                    border: "1px solid rgba(250, 246, 240, 0.45)",
-                    borderRadius: "999px",
-                    padding: "12px 24px",
-                  }}
-                >
-                  Open Desk Playground
-                </Button>
-              </div>
-            </HorizontalLayout>
-          </VerticalLayout>
+          <div data-cursor="READ">
+            <Button
+              variant="primary"
+              color="primary"
+              className={styles.heroBtnRed}
+              onClick={() => scrollToSection("#works")}
+            >
+              <HorizontalLayout gap={8} align="center">
+                <span>Selected Works</span>
+                <Icon icon="ArrowDown" size={16} color="cream" />
+              </HorizontalLayout>
+            </Button>
+          </div>
         </div>
       </div>
 
-      {/* KINETIC MARQUEE RIBBON */}
+      {/* KINETIC MARQUEE RIBBON — Continuously Moving */}
       <div className={styles.marqueeStrip} data-cursor="EXPLORE">
         <div className={styles.marqueeTrack}>
-          {[...MARQUEE_TOKENS, ...MARQUEE_TOKENS].map((token, idx) => (
+          {[
+            ...MARQUEE_TOKENS,
+            ...MARQUEE_TOKENS,
+            ...MARQUEE_TOKENS,
+            ...MARQUEE_TOKENS,
+          ].map((token, idx) => (
             <span key={`${token}-${idx}`} className={styles.marqueeItem}>
               <span>{token}</span>
               <span style={{ color: "#c99b56" }}>✦</span>

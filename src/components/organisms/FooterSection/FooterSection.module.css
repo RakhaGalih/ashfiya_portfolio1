@@ -1,14 +1,41 @@
 .envelopeWrap {
   position: relative;
-  perspective: 1200px;
+  perspective: 1400px;
+}
+
+.envelopeFlipper {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.envelopeFlipperOpen {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.frontFace {
+  transform: rotateY(0deg);
+  display: flex;
+  align-items: center;
+}
+
+.backFace {
+  transform: rotateY(180deg);
 }
 
 .sealedCard {
   position: relative;
+  width: 100%;
   background: #faf6f0;
   color: #1d1012;
   border-radius: 12px;
-  padding: 40px 32px;
+  padding: 46px 32px;
   border: 1.5px solid #c99b56;
   box-shadow: 12px 16px 0px #230005;
   text-align: center;
@@ -26,41 +53,73 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 70px;
+  height: 76px;
   background: linear-gradient(180deg, #eadfd2 0%, #faf6f0 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   border-bottom: 1px solid #cbb8b4;
+  transform-origin: top center;
+  transition: transform 0.35s ease;
+}
+
+.sealedCard:hover .envelopeFlap {
+  transform: rotateX(18deg);
 }
 
 .waxSeal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #7a0d20, #4a000d 72%);
   color: var(--gold);
   border: 2px solid #c99b56;
   font-family: var(--font-script);
-  font-size: 26px;
+  font-size: 28px;
   box-shadow: 0 10px 24px rgba(74, 0, 13, 0.35);
-  margin: 18px auto 14px;
+  margin: 20px auto 14px;
   transition: transform 0.3s ease;
 }
 
 .sealedCard:hover .waxSeal {
-  transform: scale(1.1) rotate(-8deg);
+  transform: scale(1.12) rotate(-8deg);
 }
 
 .unfoldedLetter {
+  width: 100%;
   background: #faf6f0;
   color: #1d1012;
   border-radius: 12px;
   padding: 28px;
   border: 1.5px solid #c99b56;
   box-shadow: 12px 16px 0px #230005;
-  animation: clipRevealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.socialPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #6e0d1e;
+  color: #faf6f0;
+  border: 1px solid #c99b56;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.22s ease;
+}
+
+.socialPill:hover {
+  background: #c99b56;
+  color: #2b0007;
+  border-color: #faf6f0;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {

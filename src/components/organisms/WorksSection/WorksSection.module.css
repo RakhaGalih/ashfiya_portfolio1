@@ -1,77 +1,264 @@
 .fanContainer {
   position: relative;
-  min-height: 320px;
+  min-height: 430px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 16px 8px;
+  gap: 8px;
+  padding: 20px 8px 12px;
 }
 
-.fanCard {
-  position: relative;
-  width: 185px;
-  min-height: 255px;
-  border-radius: 14px;
-  padding: 16px;
+.phoneColumn {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: #4a000d;
-  color: var(--cream);
-  border: 1px solid rgba(201, 155, 86, 0.55);
-  box-shadow: 0 18px 40px rgba(32, 0, 6, 0.28);
-  cursor: pointer;
-  transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.38s ease,
-    z-index 0s;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
 }
 
-.fanCardLeft {
-  transform: rotate(-8deg) translateX(22px) translateY(12px);
+.phoneColLeft {
+  transform: rotate(-5deg) translateY(8px);
   z-index: 1;
 }
 
-.fanCardCenter {
+.phoneColCenter {
   transform: rotate(0deg) translateY(-10px);
   z-index: 3;
-  background: #2b0007;
 }
 
-.fanCardRight {
-  transform: rotate(8deg) translateX(-22px) translateY(14px);
+.phoneColRight {
+  transform: rotate(5deg) translateY(10px);
   z-index: 2;
 }
 
-.fanCard:hover,
-.fanCardActive {
-  transform: rotate(0deg) translateY(-18px) scale(1.06) !important;
+.phoneColumn:hover,
+.phoneColActive {
+  transform: rotate(0deg) translateY(-14px) scale(1.04) !important;
   z-index: 10 !important;
-  box-shadow: 0 26px 56px rgba(32, 0, 6, 0.42);
 }
 
-.clippingStack {
+.phoneColPlaying {
+  transform: rotate(0deg) translateY(-14px) scale(1.08) !important;
+  z-index: 20 !important;
+}
+
+/* Realistic Smartphone Frame */
+.phoneFrame {
   position: relative;
-  min-height: 260px;
+  width: 184px;
+  aspect-ratio: 9 / 18;
+  border-radius: 34px;
+  padding: 9px;
+  background: linear-gradient(145deg, #321218 0%, #150508 55%, #2a0d12 100%);
+  border: 1.5px solid rgba(201, 155, 86, 0.55);
+  box-shadow:
+    0 24px 50px rgba(24, 0, 5, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   cursor: pointer;
 }
 
-.clippingCard {
+.phoneFrame::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 72px;
+  width: 2px;
+  height: 26px;
+  border-radius: 2px 0 0 2px;
+  background: rgba(201, 155, 86, 0.5);
+}
+
+.phoneFrame::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 86px;
+  width: 2px;
+  height: 34px;
+  border-radius: 0 2px 2px 0;
+  background: rgba(201, 155, 86, 0.5);
+}
+
+.phoneScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #0d0305;
+}
+
+.dynamicIsland {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 13px;
+  border-radius: 999px;
+  background: #090204;
+  z-index: 6;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.homeIndicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(250, 246, 240, 0.65);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.phoneActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.playUnderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #4a000d;
+  color: #faf6f0;
+  border: 1px solid #c99b56;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+}
+
+.playUnderBtn:hover {
+  background: #8a0f25;
+  transform: translateY(-2px);
+}
+
+.igLinkPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #610516;
+  color: #faf6f0;
+  border: 1px solid #8a0f25;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.igLinkPill:hover {
+  background: #8a0f25;
+  transform: translateY(-2px);
+}
+
+/* GoodStats Natural Portrait Frame */
+.articleCard {
   background: #fcf9f5;
-  border: 1px solid #cbb8b4;
-  border-radius: 4px;
-  padding: 24px 24px 20px;
-  box-shadow: 8px 12px 0px #4a000d;
+  border: 1.5px solid #4a000d;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 10px 14px 0px #4a000d;
+  cursor: pointer;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.clippingCard:hover {
+.articleCard:hover {
   transform: translate(-3px, -4px);
 }
 
-.indexRow {
+.flipPillBtn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #4a000d;
+  color: #faf6f0;
+  border: 1px solid #c99b56;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.flipPillBtn:hover {
+  background: #8a0f25;
+  transform: translateY(-1px);
+}
+
+.outlineLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #4a000d;
+  background-color: #faf6f0;
+  color: #4a000d;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.22s ease, box-shadow 0.24s ease;
+}
+
+.outlineLinkBtn:hover {
+  background-color: #4a000d;
+  color: #faf6f0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(74, 0, 13, 0.2);
+}
+
+.articlePortraitStage {
+  width: min(275px, 100%);
+  aspect-ratio: 297 / 485;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbb8b4;
+  background: #faf6f0;
+  box-shadow: 0 12px 28px rgba(40, 0, 8, 0.1);
+}
+
+/* Competition Polaroid + Medal */
+.polaroidCard {
   position: relative;
-  padding: 24px 18px;
+  background: #fcf9f5;
+  border: 1px solid #cbb8b4;
+  border-radius: 4px;
+  padding: 12px 12px 18px;
+  box-shadow: 0 12px 28px rgba(40, 0, 8, 0.08);
+  cursor: pointer;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease;
+}
+
+.polaroidCard:hover {
+  transform: translateY(-8px) rotate(0deg) !important;
+  box-shadow: 10px 16px 0px #4a000d;
+}
+
+.medalHolder {
+  position: absolute;
+  top: -14px;
+  right: 12px;
+  z-index: 6;
+  filter: drop-shadow(0 6px 12px rgba(20, 0, 4, 0.28));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroidCard:hover .medalHolder {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.indexRow {
+  padding: 22px 16px;
   border-bottom: 1px solid #cbb8b4;
   cursor: pointer;
   transition:
@@ -83,7 +270,7 @@
 .indexRow:hover {
   background-color: #4a000d;
   color: #faf6f0;
-  padding-left: 28px;
+  padding-left: 26px;
 }
 
 .indexRow:hover .rowSubtle {
@@ -94,39 +281,30 @@
   color: #faf6f0 !important;
 }
 
-.hoverFloatCard {
-  position: absolute;
-  right: 48px;
-  top: 50%;
-  transform: translateY(-50%) rotate(3deg);
-  width: 290px;
-  padding: 16px;
-  background: #faf6f0;
-  color: #1d1012;
-  border: 1.5px solid #4a000d;
-  box-shadow: 8px 10px 0px #c99b56;
-  z-index: 20;
-  pointer-events: none;
-  animation: fadeIn 0.18s ease-out;
-}
-
 @media (max-width: 768px) {
   .fanContainer {
     flex-direction: column;
-    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
     min-height: auto;
+    padding: 8px 0 12px;
   }
 
-  .fanCard,
-  .fanCardLeft,
-  .fanCardCenter,
-  .fanCardRight {
+  .phoneColumn,
+  .phoneColLeft,
+  .phoneColCenter,
+  .phoneColRight {
     width: 100%;
-    min-height: auto;
-    transform: none;
+    align-items: center;
+    transform: none !important;
   }
 
-  .hoverFloatCard {
-    display: none;
+  .phoneFrame {
+    width: 236px;
+  }
+
+  .phoneActions {
+    justify-content: center;
   }
 }

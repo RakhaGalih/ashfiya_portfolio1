@@ -1,26 +1,26 @@
 .button {
-  padding: 11px 40px;
+  padding: 11px 36px;
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
   width: fit-content;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   line-height: 1;
-  transition: background-color 0.2s ease,
-              color 0.2s ease,
-              border-color 0.2s ease,
-              transform 0.1s ease;
+  transition:
+    background-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .button {
     padding: 10px 20px;
   }
 }
-
 
 .button:disabled {
   cursor: not-allowed;
@@ -28,11 +28,11 @@
 }
 
 .button:not(:disabled):hover {
-  filter: brightness(0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(74, 0, 13, 0.28);
 }
 
 .button:not(:disabled):active {
-  filter: brightness(0.8);
   transform: scale(0.97);
 }
 
@@ -41,19 +41,36 @@
   display: block;
 }
 
-/* ===== PRIMARY ===== */
 .primary {
-  background-color: var(--primary);
-  color: white;
-  border: none;
+  background-color: #4a000d;
+  color: #faf6f0;
+  border: 1.5px solid #4a000d;
 }
 
+.primary:not(:disabled):hover {
+  background-color: #8a0f25 !important;
+  border-color: #c99b56 !important;
+  color: #faf6f0 !important;
+}
 
-/* ===== OUTLINE ===== */
 .outline {
-  background-color: var(--cream);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background-color: #faf6f0;
+  color: #4a000d;
+  border: 1.5px solid #4a000d;
+}
+
+.outline:not(:disabled):hover {
+  background-color: #4a000d !important;
+  color: #faf6f0 !important;
+  border-color: #4a000d !important;
+}
+
+.outline:not(:disabled):hover * {
+  color: #faf6f0 !important;
+}
+
+.outline:not(:disabled):hover svg {
+  stroke: #faf6f0 !important;
 }
 
 .loadingContent {
@@ -63,18 +80,16 @@
   gap: 8px;
 }
 
-/* Spinner Animasi */
 .spinner {
   width: 16px;
   height: 16px;
   border: 2px solid currentColor;
   border-top: 2px solid transparent;
   border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  animation: btnSpin 0.6s linear infinite;
 }
 
-/* ✅ Animasi muter */
-@keyframes spin {
+@keyframes btnSpin {
   from {
     transform: rotate(0deg);
   }

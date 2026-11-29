@@ -12,17 +12,24 @@ export function Button({
   loading = false,
   width,
   className,
+  style: customStyle,
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || loading;
-  const getStyle = () => {
+  const useDefaultPrimaryTheme = !disabled && color === "primary";
+
+  const getComputedStyle = (): React.CSSProperties => {
     if (disabled) {
       return {
         backgroundColor: COLORS["neutral_600"],
         color: COLORS["white"],
         border: "none",
-        width: width,
+        width,
       };
+    }
+
+    if (useDefaultPrimaryTheme) {
+      return { width };
     }
 
     if (variant === "primary") {
@@ -30,7 +37,7 @@ export function Button({
         backgroundColor: COLORS[color],
         color: COLORS["white"],
         border: "none",
-        width: width,
+        width,
       };
     }
 
@@ -38,16 +45,20 @@ export function Button({
       backgroundColor: COLORS["white"],
       color: COLORS[color],
       border: `2px solid ${COLORS[color]}`,
-      width: width,
+      width,
     };
   };
 
-  const style = getStyle();
+  const mergedStyle = {
+    ...getComputedStyle(),
+    ...customStyle,
+  };
 
   return (
     <button
       className={[
         styles.button,
+        variant === "primary" ? styles.primary : styles.outline,
         fullWidth && styles.fullWidth,
         loading && styles.loading,
         className,
@@ -55,7 +66,7 @@ export function Button({
         .filter(Boolean)
         .join(" ")}
       disabled={isDisabled}
-      style={style}
+      style={mergedStyle}
       {...props}
     >
       {loading ? (

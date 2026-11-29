@@ -1,3 +1,27 @@
+@keyframes preloaderFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloaderClip {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
 .curtain {
   position: fixed;
   inset: 0;
@@ -30,7 +54,7 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
-  animation: fadeIn 0.45s ease-out;
+  animation: preloaderFade 0.45s ease-out;
 }
 
 .scriptMark {
@@ -39,7 +63,7 @@
   line-height: 1;
   color: var(--cream);
   margin: 0;
-  animation: clipRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: preloaderClip 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .counter {
@@ -84,7 +108,31 @@
 }
 
 @media (max-width: 768px) {
-  .curtain {
+  @keyframes preloaderFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloaderClip {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
+.curtain {
     padding: 20px;
   }
 }

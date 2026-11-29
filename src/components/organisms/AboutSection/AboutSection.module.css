@@ -1,0 +1,70 @@
+@keyframes noteSlideReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes noteRuleSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.phraseBtn {
+  position: relative;
+  background: transparent;
+  color: #4a000d;
+  border: none;
+  border-bottom: 2px solid #4a000d;
+  font: inherit;
+  font-style: italic;
+  padding: 1px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.phraseBtn:hover {
+  background-color: rgba(74, 0, 13, 0.08);
+  transform: translateY(-2px);
+}
+
+.phraseBtnActive {
+  background-color: #4a000d !important;
+  color: #faf6f0 !important;
+  box-shadow: 0 8px 20px rgba(74, 0, 13, 0.22);
+}
+
+.noteCard {
+  position: relative;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #f2ebe0 0%, #f7f1e7 100%);
+  border-left: 4px solid #4a000d;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 12px 28px rgba(74, 0, 13, 0.07);
+  max-width: 580px;
+  animation: noteSlideReveal 0.85s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.noteTopLine {
+  height: 1.5px;
+  width: 48px;
+  background: #c99b56;
+  margin-bottom: 10px;
+  transform-origin: left center;
+  animation: noteRuleSweep 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.12s both;
+}

@@ -1,61 +1,77 @@
-import { useState } from "react";
-import { PROCESS_STEPS } from "../../../data/portfolioData";
+import { useEffect, useState } from "react";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
-import { Button } from "../../atoms/controls/Button/Button";
-import { Container } from "../../atoms/display/Container/Container";
 import { Divider } from "../../atoms/display/Divider/Divider";
 import { Text } from "../../atoms/display/Text/Text";
-import { Grid } from "../../atoms/layouts/Grid/grid";
 import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/HorizontalLayout";
 import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import { VerticalLayout } from "../../atoms/layouts/VerticalLayout/VerticalLayout";
-import { Chip } from "../../molecules/Chip/Chip";
-import { CollapseContainer } from "../../molecules/CollapseContainer/CollapseContainer";
+import styles from "./ProcessSection.module.css";
 
-const ALCHEMY_EXAMPLES = [
+const COPY_SWITCHES = [
   {
     id: "hooapyn",
     label: "Hooapyn F&B",
-    rawLabel: "RAW PRODUCT BRIEF",
-    rawText:
-      "We sell sweet & savory toast near Telkom University. Delivery only via WhatsApp. Please promote our toast.",
-    copyLabel: "ASHFIYA'S REEL & BIO COPY",
-    copyText:
-      "“My therapist said: ‘You should chase what you love.’” — paired with warm golden toast in Bojongsoang & zero-friction WA delivery copy.",
-    kpi: "23.3K engagements in 2 weeks (from a 166-follower account)",
+    rawLabel: "BRIEF",
+    rawText: "Delivery-only toast near Telkom University. Need social content.",
+    copyLabel: "THE HOOK",
+    copyText: "“My therapist said: You should chase what you love.”",
+    kpi: "23.3K engagements in 2 weeks",
   },
   {
     id: "goodstats",
-    label: "GoodStats BPS Data",
-    rawLabel: "RAW STATISTICAL RELEASE",
-    rawText:
-      "BPS February 2025 labor data shows average national worker wages at Rp3.09 million/month across primary and tertiary sectors.",
-    copyLabel: "ASHFIYA'S EDITORIAL HOOK",
-    copyText:
-      "“Rata-Rata Upah Buruh Indonesia Februari 2025, Sektor Mana Paling Tinggi? — Apa kabar dompet para buruh Indonesia di tahun 2025?”",
-    kpi: "Part of 80 published articles · 70K+ readers · 14K peak views",
+    label: "GoodStats",
+    rawLabel: "BPS DATA",
+    rawText: "Average Indonesian worker wage in Feb 2025: Rp3.09 million/month.",
+    copyLabel: "THE LEAD",
+    copyText: "“Apa kabar dompet para buruh Indonesia di tahun 2025?”",
+    kpi: "80 published articles · 70K+ readers",
   },
   {
     id: "disakerja",
-    label: "DisaKerja UX",
-    rawLabel: "RAW PROBLEM STATEMENT",
-    rawText:
-      "People with disabilities face high unemployment barriers on mainstream recruitment platforms.",
-    copyLabel: "ASHFIYA'S RESEARCH-LED SOLUTION",
-    copyText:
-      "Synthesized disability community interviews with labor barrier data into accessible onboarding copy & DisaKerja’s employer-ready prototype.",
-    kpi: "2nd Place (Juara II) — FORTEX 5.0 UI/UX Competition 2025",
+    label: "DisaKerja",
+    rawLabel: "RESEARCH",
+    rawText: "Disability unemployment data + community interviews.",
+    copyLabel: "OUTCOME",
+    copyText: "Accessible job-matching flow built around real barriers.",
+    kpi: "2nd Place · FORTEX 5.0 UI/UX (2025)",
   },
 ];
+
+function useTypewriter(text: string, active: boolean, speedMs = 22) {
+  const [state, setState] = useState<{ text: string; len: number }>({
+    text,
+    len: 0,
+  });
+
+  useEffect(() => {
+    if (!active) return;
+    let idx = 0;
+    const timer = window.setInterval(() => {
+      idx += 1;
+      setState({ text, len: idx });
+      if (idx >= text.length) {
+        window.clearInterval(timer);
+      }
+    }, speedMs);
+
+    return () => window.clearInterval(timer);
+  }, [text, active, speedMs]);
+
+  if (!active) return text;
+  const visibleLen = state.text === text ? state.len : 0;
+  return text.slice(0, visibleLen);
+}
 
 export function ProcessSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const [selectedExample, setSelectedExample] = useState(0);
-  const [showCopy, setShowCopy] = useState(true);
+  const [flippedToBrief, setFlippedToBrief] = useState(false);
 
-  const active = ALCHEMY_EXAMPLES[selectedExample];
+  const active = COPY_SWITCHES[selectedExample];
+  const typedCopy = useTypewriter(active.copyText, isVisible && !flippedToBrief, 38);
+  const typedRaw = useTypewriter(active.rawText, isVisible && flippedToBrief, 32);
 
   return (
     <section
@@ -63,13 +79,13 @@ export function ProcessSection() {
       ref={ref}
       style={{
         background: "linear-gradient(180deg, #4a000d 0%, #300008 100%)",
-        padding: isMobile ? "68px 18px" : "100px 32px",
+        padding: isMobile ? "84px 20px" : "136px 36px",
         color: "var(--cream)",
       }}
     >
       <div
         className={`reveal-block ${isVisible ? "is-visible" : ""}`}
-        style={{ maxWidth: 1180, margin: "0 auto" }}
+        style={{ maxWidth: 1120, margin: "0 auto" }}
       >
         <HorizontalLayout
           justify="space-between"
@@ -84,10 +100,10 @@ export function ProcessSection() {
             letterSpacing="0.24em"
             style={{ textTransform: "uppercase" }}
           >
-            02 / THE COPYWRITER&apos;S ALCHEMY
+            02 / THE CRAFT
           </Text>
           <Text size="caption" fontFamily="serif" italic color="neutral_300">
-            Flip between raw research and finished copy
+            Raw brief to final line
           </Text>
         </HorizontalLayout>
 
@@ -95,256 +111,191 @@ export function ProcessSection() {
         <div className={`reveal-rule ${isVisible ? "is-visible" : ""}`}>
           <Divider color="gold" thickness={1} />
         </div>
-        <Spacer height={32} />
+        <Spacer height={isMobile ? 36 : 56} />
 
-        {/* Interactive Before/After Copy Transformer */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr",
-            gap: isMobile ? 28 : 48,
+            gridTemplateColumns: isMobile ? "1fr" : "0.9fr 1.1fr",
+            gap: isMobile ? 32 : 64,
             alignItems: "center",
           }}
         >
-          <VerticalLayout gap={16}>
-            <Text size="h1" fontFamily="serif" weight="bold" color="cream">
-              I don&apos;t guess words.{" "}
-              <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
-                I translate friction.
-              </span>
-            </Text>
-            <Text size="body" color="neutral_300">
-              Toggle any project below to watch a dry brief or dataset transform
-              into the actual hook, headline, or product narrative that hit its
-              KPI.
-            </Text>
-
-            <HorizontalLayout gap={8} wrap>
-              {ALCHEMY_EXAMPLES.map((ex, idx) => {
-                const isSelected = idx === selectedExample;
-                return (
-                  <button
-                    key={ex.id}
-                    type="button"
-                    data-cursor="SWITCH"
-                    onClick={() => {
-                      setSelectedExample(idx);
-                      setShowCopy(true);
-                    }}
-                    style={{
-                      padding: "8px 16px",
-                      borderRadius: "999px",
-                      border: isSelected
-                        ? "1px solid #c99b56"
-                        : "1px solid rgba(250, 246, 240, 0.25)",
-                      backgroundColor: isSelected ? "#faf6f0" : "transparent",
-                      color: isSelected ? "#4a000d" : "#faf6f0",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      transition: "all 0.22s ease",
-                    }}
-                  >
-                    {ex.label}
-                  </button>
-                );
-              })}
-            </HorizontalLayout>
-          </VerticalLayout>
-
-          {/* Interactive Flip Card */}
           <div
-            data-cursor="FLIP"
-            onClick={() => setShowCopy((prev) => !prev)}
-            style={{
-              backgroundColor: showCopy ? "#faf6f0" : "#220005",
-              color: showCopy ? "#1d1012" : "#faf6f0",
-              border: showCopy
-                ? "1px solid #faf6f0"
-                : "1px solid rgba(201, 155, 86, 0.45)",
-              borderRadius: "6px",
-              padding: isMobile ? "24px 20px" : "32px 30px",
-              boxShadow: showCopy
-                ? "10px 14px 0px #c99b56"
-                : "10px 14px 0px rgba(250, 246, 240, 0.14)",
-              cursor: "pointer",
-              transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
           >
-            <HorizontalLayout
-              justify="space-between"
-              align="center"
-              mainAxisSize="max"
-              gap={12}
-            >
-              <Text
-                size="overline"
-                color={showCopy ? "primary" : "gold"}
-                letterSpacing="0.2em"
-                style={{ textTransform: "uppercase" }}
-              >
-                {showCopy ? active.copyLabel : active.rawLabel}
+            <VerticalLayout gap={20}>
+              <Text size="h1" fontFamily="serif" weight="bold" color="cream">
+                Data first.{" "}
+                <span style={{ fontStyle: "italic", color: "#e6c38d" }}>
+                  Then the line.
+                </span>
               </Text>
 
-              <Button
-                type="button"
-                variant="outline"
-                color="primary"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowCopy((prev) => !prev);
-                }}
-                style={{
-                  padding: "6px 14px",
-                  borderRadius: "999px",
-                  backgroundColor: showCopy ? "#4a000d" : "#faf6f0",
-                  color: showCopy ? "#faf6f0" : "#4a000d",
-                  border: "none",
-                }}
-              >
-                {showCopy ? "See Raw Brief ↺" : "Reveal Copy →"}
-              </Button>
-            </HorizontalLayout>
-
-            <Spacer height={18} />
-
-            <Text
-              key={`${active.id}-${showCopy}`}
-              size="h3"
-              fontFamily={showCopy ? "serif" : "sans"}
-              italic={showCopy}
-              color={showCopy ? "dark" : "cream"}
-              style={{
-                lineHeight: "1.42",
-                animation: "fadeIn 0.25s ease-out",
-              }}
-            >
-              {showCopy ? active.copyText : active.rawText}
-            </Text>
-
-            <Spacer height={20} />
-            <Divider
-              color={showCopy ? "neutral_300" : "neutral_700"}
-              thickness={1}
-            />
-            <Spacer height={12} />
-
-            <Text
-              size="caption"
-              weight="semibold"
-              color={showCopy ? "primary" : "gold"}
-            >
-              KPI Result: {active.kpi}
-            </Text>
-          </div>
-        </div>
-
-        <Spacer height={54} />
-
-        {/* Editorial Numbered Index Strip (Replacing uniform 4-card boxes) */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)",
-            borderTop: "1px solid rgba(250, 246, 240, 0.22)",
-            borderBottom: "1px solid rgba(250, 246, 240, 0.22)",
-          }}
-        >
-          {PROCESS_STEPS.map((item, idx) => (
-            <div
-              key={item.step}
-              style={{
-                padding: isMobile ? "22px 4px" : "28px 22px",
-                borderRight:
-                  !isMobile && idx < 3
-                    ? "1px solid rgba(250, 246, 240, 0.16)"
-                    : "none",
-                borderBottom:
-                  isMobile && idx < 3
-                    ? "1px solid rgba(250, 246, 240, 0.16)"
-                    : "none",
-              }}
-            >
-              <Text size="h2" fontFamily="serif" italic color="gold">
-                {item.step}
-              </Text>
-              <Spacer height={8} />
-              <Text size="h4" fontFamily="serif" weight="bold" color="cream">
-                {item.title}
-              </Text>
-              <Spacer height={8} />
-              <Text
-                size="small"
-                color="neutral_300"
-                style={{ lineHeight: "1.6", opacity: 0.9 }}
-              >
-                {item.description}
-              </Text>
-            </div>
-          ))}
-        </div>
-
-        <Spacer height={32} />
-
-        <CollapseContainer
-          title="Behind the Numbers: Quantitative & Research Toolkit"
-          subtitle="Click to inspect Excel, SPSS, SmartPLS & EViews proof from S-2 Manajemen Telkom University"
-          leftIcon="filter"
-          backgroundColor="cream"
-          borderColor="neutral_300"
-        >
-          <Grid columns={isMobile ? 1 : 2} gap={24} scrollDirection="none">
-            <VerticalLayout gap={10}>
-              <Text size="h4" fontFamily="serif" weight="bold" color="primary">
-                Statistical &amp; Business Analysis Stack
-              </Text>
-              <Text size="body" color="neutral_700">
-                Hands-on experience running data collection, hypothesis testing,
-                and paper development across{" "}
-                <strong>Excel, SPSS, SmartPLS, and EViews</strong>—turning
-                bootstrapping outputs into clear strategic narratives.
-              </Text>
-              <Spacer height={4} />
-              <HorizontalLayout gap={8} wrap>
-                <Chip label="Excel" variant="primary" />
-                <Chip label="SPSS" variant="primary" />
-                <Chip label="SmartPLS" variant="primary" />
-                <Chip label="EViews" variant="primary" />
+              <HorizontalLayout gap={10} wrap>
+                {COPY_SWITCHES.map((ex, idx) => {
+                  const isSelected = idx === selectedExample;
+                  return (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      data-cursor="SWITCH"
+                      className={`${styles.pillBtn} ${
+                        isSelected ? styles.pillBtnActive : ""
+                      }`}
+                      onClick={() => {
+                        setSelectedExample(idx);
+                        setFlippedToBrief(false);
+                      }}
+                    >
+                      {ex.label}
+                    </button>
+                  );
+                })}
               </HorizontalLayout>
             </VerticalLayout>
+          </div>
 
-            <Container
-              backgroundColor="cream_alt"
-              borderColor="neutral_300"
-              borderRadius={8}
-              padding="lg"
-              flexDirection="column"
-              boxShadow="none"
+          {/* 3D Flip Card with Typewriter Effect */}
+          <div
+            className={`reveal-right ${styles.craftPerspective}`}
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+          >
+            <div
+              data-cursor="FLIP"
+              onClick={() => setFlippedToBrief((prev) => !prev)}
+              className={`${styles.craftFlipper} ${
+                flippedToBrief ? styles.craftFlipperFlipped : ""
+              }`}
             >
-              <Text
-                size="overline"
-                color="primary"
-                letterSpacing="0.16em"
-                style={{ textTransform: "uppercase" }}
-              >
-                FEATURED LECTURE RESEARCH SNAPSHOT
-              </Text>
-              <Spacer height={8} />
-              <Text size="body" weight="semibold" color="dark">
-                Generational Technology Adoption &amp; Trust Study (N = 306)
-              </Text>
-              <Spacer height={6} />
-              <Text size="small" color="neutral_700">
-                • 49% Male / 51% Female · 72% Millennial / 28% Gen Z · Business
-                &amp; Non-Business institutions.
-              </Text>
-              <Text size="small" color="neutral_700">
-                • SmartPLS Bootstrapping compared Baby Boomer vs. Gen X path
-                coefficients (CR, PR, PEOU, PU, TR, IU).
-              </Text>
-            </Container>
-          </Grid>
-        </CollapseContainer>
+              {/* FRONT FACE: FINAL COPY */}
+              <div className={`${styles.craftFace} ${styles.craftFront}`}>
+                <HorizontalLayout
+                  justify="space-between"
+                  align="center"
+                  mainAxisSize="max"
+                  gap={12}
+                  wrap
+                >
+                  <Text
+                    size="overline"
+                    color="primary"
+                    letterSpacing="0.2em"
+                    style={{ textTransform: "uppercase" }}
+                  >
+                    {active.copyLabel}
+                  </Text>
+
+                  <button
+                    type="button"
+                    className={styles.flipToggleBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setFlippedToBrief(true);
+                    }}
+                  >
+                    Flip Card · See Brief ↺
+                  </button>
+                </HorizontalLayout>
+
+                <Spacer height={22} />
+
+                <Text
+                  size="h2"
+                  fontFamily="serif"
+                  italic
+                  color="dark"
+                  style={{ lineHeight: "1.35", minHeight: isMobile ? 84 : 96 }}
+                >
+                  {typedCopy}
+                  <span className={styles.typeCaret}>|</span>
+                </Text>
+
+                <Spacer height={22} />
+                <Divider color="neutral_300" thickness={1} />
+                <Spacer height={12} />
+
+                <HorizontalLayout
+                  justify="space-between"
+                  align="center"
+                  wrap
+                  gap={8}
+                  mainAxisSize="max"
+                >
+                  <Text size="caption" weight="semibold" color="primary">
+                    {active.kpi}
+                  </Text>
+                  <Text size="caption" fontFamily="serif" italic color="neutral_600">
+                    Click card to flip ↻
+                  </Text>
+                </HorizontalLayout>
+              </div>
+
+              {/* BACK FACE: RAW BRIEF */}
+              <div className={`${styles.craftFace} ${styles.craftBack}`}>
+                <HorizontalLayout
+                  justify="space-between"
+                  align="center"
+                  mainAxisSize="max"
+                  gap={12}
+                  wrap
+                >
+                  <Text
+                    size="overline"
+                    color="gold"
+                    letterSpacing="0.2em"
+                    style={{ textTransform: "uppercase" }}
+                  >
+                    {active.rawLabel}
+                  </Text>
+
+                  <button
+                    type="button"
+                    className={styles.flipToggleBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setFlippedToBrief(false);
+                    }}
+                  >
+                    Flip Card · See Copy ↻
+                  </button>
+                </HorizontalLayout>
+
+                <Spacer height={22} />
+
+                <Text
+                  size="h2"
+                  fontFamily="sans"
+                  color="cream"
+                  style={{ lineHeight: "1.38", minHeight: isMobile ? 84 : 96 }}
+                >
+                  {typedRaw}
+                  <span className={styles.typeCaretGold}>|</span>
+                </Text>
+
+                <Spacer height={22} />
+                <Divider color="neutral_700" thickness={1} />
+                <Spacer height={12} />
+
+                <HorizontalLayout
+                  justify="space-between"
+                  align="center"
+                  wrap
+                  gap={8}
+                  mainAxisSize="max"
+                >
+                  <Text size="caption" weight="semibold" color="gold">
+                    {active.kpi}
+                  </Text>
+                  <Text size="caption" fontFamily="serif" italic color="neutral_300">
+                    Click card to flip back ↻
+                  </Text>
+                </HorizontalLayout>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
