@@ -70,8 +70,8 @@ export function ProcessSection() {
   const [flippedToBrief, setFlippedToBrief] = useState(false);
 
   const active = COPY_SWITCHES[selectedExample];
-  const typedCopy = useTypewriter(active.copyText, isVisible && !flippedToBrief, 38);
-  const typedRaw = useTypewriter(active.rawText, isVisible && flippedToBrief, 32);
+  const typedCopy = useTypewriter(active.copyText, isVisible && !flippedToBrief, 18);
+  const typedRaw = useTypewriter(active.rawText, isVisible && flippedToBrief, 16);
 
   return (
     <section

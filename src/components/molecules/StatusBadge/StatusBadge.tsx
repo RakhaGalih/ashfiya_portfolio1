@@ -4,11 +4,11 @@ import type { CSSProperties } from "react";
 
 // Mapping: variant → { soft background, dark text color }
 const STATUS_THEME: Record<string, { bg: keyof typeof COLORS; fg: keyof typeof COLORS }> = {
-  success:    { bg: "success_200",   fg: "success_500" },
+  success:    { bg: "gold_soft",     fg: "primary" },
   danger:     { bg: "danger_200",    fg: "danger_500" },
-  warning:    { bg: "warning_200",   fg: "warning_600" },
-  neutral_400:{ bg: "primary_soft",  fg: "primary" },
-  neutral_500:{ bg: "primary_soft",  fg: "primary" },
+  warning:    { bg: "gold_soft",     fg: "primary" },
+  neutral_400:{ bg: "gold_soft",     fg: "primary" },
+  neutral_500:{ bg: "gold_soft",     fg: "primary" },
   available:  { bg: "success_200",   fg: "success_500" },
   sold:       { bg: "danger_200",    fg: "danger_500" },
   rented:     { bg: "neutral_200",   fg: "neutral_800" },
@@ -57,6 +57,7 @@ export const StatusBadge = ({
         ...style,
         background: COLORS[bg],
         color: COLORS[fg],
+        border: "1px solid #d9b25f",
         width: "auto",
         alignSelf: "flex-start",
       }}

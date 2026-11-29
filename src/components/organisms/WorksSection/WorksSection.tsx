@@ -9,7 +9,6 @@ import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Button } from "../../atoms/controls/Button/Button";
 import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
-import { Container } from "../../atoms/display/Container/Container";
 import { Divider } from "../../atoms/display/Divider/Divider";
 import { Icon } from "../../atoms/display/Icon/Icon";
 import { Image } from "../../atoms/display/Image/Image";
@@ -104,15 +103,19 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
   const { ref: goodstatsRef, isVisible: goodstatsVisible } = useScrollReveal<HTMLDivElement>();
   const { ref: compRef, isVisible: compVisible } = useScrollReveal<HTMLDivElement>();
   const { ref: researchRef, isVisible: researchVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: kpiRef, isVisible: kpiVisible } = useScrollReveal<HTMLDivElement>();
 
   const [activeReel, setActiveReel] = useState(1);
   const [playingReelId, setPlayingReelId] = useState<string | null>(null);
   const [articleIdx, setArticleIdx] = useState(0);
+  const [researchIdx, setResearchIdx] = useState(0);
 
   const hooapynCase = CASE_STUDIES[0];
   const goodstatsCase = CASE_STUDIES[1];
-  const researchCases = CASE_STUDIES.slice(5);
+  const researchCase = CASE_STUDIES[5];
+  const kpiCase = CASE_STUDIES[6];
   const currentArticle = ASSETS.articles[articleIdx];
+  const currentResearch = ASSETS.research[researchIdx];
 
   const textAlign = isMobile ? "center" : "left";
   const layoutAlign = isMobile ? "center" : "flex-start";
@@ -667,83 +670,288 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
           </Grid>
         </div>
 
-        {/* RESEARCH & KPI SYSTEM */}
+        {/* FEATURE 04 — EDUCATION & RESEARCH CONTRIBUTION (S-2 Manajemen) */}
         <div
           ref={researchRef}
           className={`reveal-block ${researchVisible ? "is-visible" : ""}`}
+          style={{
+            display: "grid",
+            gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr",
+            gap: isMobile ? 32 : 56,
+            alignItems: "center",
+            padding: isMobile ? "44px 0" : "72px 0",
+            borderTop: "1px solid #cbb8b4",
+            borderBottom: "1px solid #cbb8b4",
+          }}
         >
-          <Spacer height={16} />
           <div
-            className="reveal-stagger"
-            style={{ ["--reveal-delay" as string]: "60ms" }}
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
           >
-            <Text
-              size="overline"
-              color="primary"
-              letterSpacing="0.2em"
-              align={textAlign}
-            >
-              ACADEMIC &amp; ORGANIZATION
-            </Text>
-          </div>
-          <Spacer height={12} />
+            <VerticalLayout gap={18} align={layoutAlign}>
+              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
+                <Text size="overline" color="primary" letterSpacing="0.18em">
+                  04 · EDUCATION &amp; RESEARCH
+                </Text>
+                <StatusBadge variant="neutral_400">
+                  S-2 Manajemen · Telkom Univ.
+                </StatusBadge>
+              </HorizontalLayout>
 
-          <Container
-            backgroundColor="transparent"
-            borderColor="transparent"
-            borderWidth={0}
-            boxShadow="none"
-            padding="none"
-            flexDirection="column"
-            style={{ borderTop: "1.5px solid #4a000d" }}
-          >
-            {researchCases.map((item, idx) => (
-              <div
-                key={item.id}
-                data-cursor="READ"
-                className={`reveal-stagger ${styles.indexRow}`}
-                style={{ ["--reveal-delay" as string]: `${160 + idx * 180}ms` }}
-                onClick={() => onSelectCase(item)}
+              <Text
+                size="h1"
+                fontFamily="serif"
+                weight="bold"
+                color="dark"
+                align={textAlign}
               >
-                <HorizontalLayout
-                  justify={isMobile ? "center" : "space-between"}
-                  align="center"
-                  wrap
-                  gap={14}
-                  mainAxisSize="max"
-                >
-                  <VerticalLayout gap={4} align={layoutAlign}>
-                    <Text
-                      size="overline"
-                      color="primary"
-                      className={styles.rowSubtle}
-                      letterSpacing="0.16em"
-                      align={textAlign}
-                    >
-                      {item.issueNumber} · {item.clientOrContext}
-                    </Text>
-                    <Text
-                      size="h3"
-                      fontFamily="serif"
-                      weight="bold"
-                      color="dark"
-                      className={styles.rowMain}
-                      align={textAlign}
-                    >
-                      {item.title}
-                    </Text>
-                  </VerticalLayout>
+                {researchCase.title}
+              </Text>
 
-                  <HorizontalLayout gap={12} align="center" justify={rowJustify}>
-                    <StatusBadge variant={item.badgeVariant}>
-                      {item.badgeText}
-                    </StatusBadge>
-                    <Icon icon="arrowRight" size={16} color="primary" />
+              <Text
+                size="body"
+                color="neutral_700"
+                align={textAlign}
+                style={{ maxWidth: 440 }}
+              >
+                {researchCase.summary}
+              </Text>
+
+              <Grid columns={2} gap={18} scrollDirection="none">
+                <InfoItem
+                  label="Survey Sample"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={306}
+                      prefix="N = "
+                      active={researchVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Analytical Stack"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={4}
+                      suffix=" Statistical Tools"
+                      active={researchVisible}
+                    />
+                  }
+                />
+              </Grid>
+
+              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
+                <Button
+                  variant="primary"
+                  color="primary"
+                  onClick={() => onSelectCase(researchCase)}
+                  style={{ borderRadius: "999px", padding: "11px 24px" }}
+                >
+                  <HorizontalLayout gap={8} align="center">
+                    <span>View Case &amp; Tables</span>
+                    <Icon icon="arrowRight" size={15} color="white" />
                   </HorizontalLayout>
-                </HorizontalLayout>
+                </Button>
+              </HorizontalLayout>
+            </VerticalLayout>
+          </div>
+
+          <div
+            className="reveal-right"
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+          >
+            <div
+              className={styles.articleCard}
+              data-cursor="FLIP"
+              onClick={() =>
+                setResearchIdx((prev) => (prev + 1) % ASSETS.research.length)
+              }
+            >
+              <HorizontalLayout
+                justify="space-between"
+                align="center"
+                mainAxisSize="max"
+                gap={8}
+              >
+                <Text size="overline" color="primary" letterSpacing="0.16em">
+                  TABLE 0{researchIdx + 1} / 0{ASSETS.research.length}
+                </Text>
+
+                <button
+                  type="button"
+                  className={styles.flipPillBtn}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setResearchIdx((prev) => (prev + 1) % ASSETS.research.length);
+                  }}
+                >
+                  Click to Flip Table ↻
+                </button>
+              </HorizontalLayout>
+
+              <Spacer height={14} />
+
+              <div key={currentResearch.src} className={styles.researchStage}>
+                <Image
+                  src={currentResearch.src}
+                  alt={currentResearch.tag}
+                  width="100%"
+                  height="100%"
+                  fit="contain"
+                  skeleton={false}
+                />
               </div>
-            ))}
-          </Container>
+
+              <Spacer height={12} />
+              <Text size="caption" color="neutral_700" align="center">
+                {currentResearch.caption}
+              </Text>
+            </div>
+          </div>
+        </div>
+
+        {/* FEATURE 05 — ORGANIZATION PROJECT (Build KPI System) */}
+        <div
+          ref={kpiRef}
+          className={`reveal-block ${kpiVisible ? "is-visible" : ""}`}
+          style={{
+            display: "grid",
+            gridTemplateColumns: isMobile ? "1fr" : "1.05fr 0.95fr",
+            gap: isMobile ? 32 : 56,
+            alignItems: "center",
+            padding: isMobile ? "44px 0 0" : "72px 0 0",
+          }}
+        >
+          <div
+            className="reveal-left"
+            style={{ ["--reveal-delay" as string]: "80ms" }}
+          >
+            <div
+              className={styles.articleCard}
+              data-cursor="OPEN"
+              onClick={() => onSelectCase(kpiCase)}
+            >
+              <HorizontalLayout
+                justify="space-between"
+                align="center"
+                mainAxisSize="max"
+                gap={8}
+              >
+                <Text size="overline" color="primary" letterSpacing="0.16em">
+                  {ASSETS.kpi.tag}
+                </Text>
+                <Text size="caption" color="neutral_600">
+                  Tap to inspect
+                </Text>
+              </HorizontalLayout>
+
+              <Spacer height={14} />
+
+              <div className={styles.kpiStage}>
+                <Image
+                  src={ASSETS.kpi.src}
+                  alt={kpiCase.title}
+                  width="100%"
+                  height="100%"
+                  fit="contain"
+                  skeleton={false}
+                />
+              </div>
+
+              <Spacer height={12} />
+              <Text size="caption" color="neutral_700" align="center">
+                {ASSETS.kpi.caption}
+              </Text>
+            </div>
+          </div>
+
+          <div
+            className="reveal-right"
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+          >
+            <VerticalLayout gap={18} align={layoutAlign}>
+              <HorizontalLayout gap={10} align="center" wrap justify={rowJustify}>
+                <Text size="overline" color="primary" letterSpacing="0.18em">
+                  05 · ORGANIZATION
+                </Text>
+                <StatusBadge variant="neutral_400">
+                  {kpiCase.badgeText}
+                </StatusBadge>
+              </HorizontalLayout>
+
+              <Text
+                size="h1"
+                fontFamily="serif"
+                weight="bold"
+                color="dark"
+                align={textAlign}
+              >
+                {kpiCase.title}
+              </Text>
+
+              <Text
+                size="body"
+                color="neutral_700"
+                align={textAlign}
+                style={{ maxWidth: 440 }}
+              >
+                {kpiCase.summary}
+              </Text>
+
+              <Grid columns={3} gap={14} scrollDirection="none">
+                <InfoItem
+                  label="Staff Managed"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={40}
+                      suffix=" Staff"
+                      active={kpiVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Evaluation"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={3}
+                      prefix="Every "
+                      suffix=" Mo"
+                      active={kpiVisible}
+                    />
+                  }
+                />
+                <InfoItem
+                  label="Divisions"
+                  align={textAlign}
+                  value={
+                    <CountUpText
+                      end={6}
+                      suffix=" Units"
+                      active={kpiVisible}
+                    />
+                  }
+                />
+              </Grid>
+
+              <HorizontalLayout gap={12} align="center" wrap justify={rowJustify}>
+                <Button
+                  variant="primary"
+                  color="primary"
+                  onClick={() => onSelectCase(kpiCase)}
+                  style={{ borderRadius: "999px", padding: "11px 24px" }}
+                >
+                  <HorizontalLayout gap={8} align="center">
+                    <span>View Case &amp; Dashboard</span>
+                    <Icon icon="arrowRight" size={15} color="white" />
+                  </HorizontalLayout>
+                </Button>
+              </HorizontalLayout>
+            </VerticalLayout>
+          </div>
         </div>
       </div>
     </section>

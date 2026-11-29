@@ -225,6 +225,24 @@
   box-shadow: 0 12px 28px rgba(40, 0, 8, 0.1);
 }
 
+.researchStage {
+  width: 100%;
+  aspect-ratio: 661 / 519;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbb8b4;
+  background: #ffffff;
+}
+
+.kpiStage {
+  width: 100%;
+  aspect-ratio: 1022 / 529;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbb8b4;
+  background: #ffffff;
+}
+
 /* Competition Polaroid + Medal */
 .polaroidCard {
   position: relative;

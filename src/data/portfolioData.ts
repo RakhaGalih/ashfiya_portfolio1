@@ -14,6 +14,10 @@ import compBusinessImg from "../assets/photos/competition/business.png";
 import compEssayImg from "../assets/photos/competition/essay.png";
 import compUiUxImg from "../assets/photos/competition/uiux.png";
 
+import kpiImg from "../assets/photos/kpi/kpi.png";
+import research1Img from "../assets/photos/research/research1.png";
+import research2Img from "../assets/photos/research/research2.png";
+
 export type WorkCategory =
   | "all"
   | "social"
@@ -158,6 +162,23 @@ export const ASSETS = {
       caption: "Conceptual research, process flowchart & essay writing.",
     },
   ],
+  research: [
+    {
+      src: research1Img,
+      tag: "SmartPLS · Bootstrapping Group",
+      caption: "Path Coefficient Analysis — Baby Boomer vs. Gen X cohorts.",
+    },
+    {
+      src: research2Img,
+      tag: "Demographic Table · N = 306",
+      caption: "Respondent profile across age, generation (72% Millennial / 28% Gen Z), and institution type.",
+    },
+  ],
+  kpi: {
+    src: kpiImg,
+    tag: "IMA Sc Telkom University 2025",
+    caption: "Quarterly KPI Dashboard managing 40 staff members across 6 divisions every 3 months.",
+  },
 };
 
 export const PROFILE = {
@@ -368,67 +389,75 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "lecture-quant-research",
     issueNumber: "06",
     category: "research",
-    categoryLabel: "Lecture Research",
-    title: "Quantitative Study & Research Papers",
+    categoryLabel: "Education · S-2 Manajemen",
+    title: "Research Contribution (Lecture Projects)",
     clientOrContext: "S-2 Manajemen · Telkom University",
     timeframe: "2024 – 2026",
-    badgeText: "N = 306 Respondents",
+    badgeText: "Excel · SPSS · SmartPLS · EViews",
     badgeVariant: "neutral_400",
     summary:
-      "Data collection, statistical modeling, and paper writing using Excel, SPSS, SmartPLS, and EViews.",
+      "Data collection & analysis, research writing & paper development using Excel, SPSS, SmartPLS, and EViews.",
     challenge:
       "Testing technology trust and adoption paths across Baby Boomer, Gen X, Millennial, and Gen Z cohorts.",
     process: [
-      "Collected survey responses across 306 business and non-business professionals.",
+      "Collected survey responses across 306 business and non-business respondents.",
       "Analyzed bootstrapping path coefficients (CR, PR, PEOU, PU, TR, IU) across age cohorts.",
+      "Co-authored structured research writing and academic paper sections.",
     ],
-    impactHeadline: "End-to-end quantitative analysis across 4 statistical tools",
+    impactHeadline: "N = 306 Respondents · Excel, SPSS, SmartPLS & EViews",
     metrics: [
       { label: "Respondents", value: "306" },
       { label: "Cohorts", value: "72% Millennial / 28% Z" },
-      { label: "Tools", value: "Excel, SPSS, SmartPLS, EViews" },
+      { label: "Tools", value: "4 Statistical Apps" },
       { label: "Output", value: "Research Papers" },
     ],
     copySnippets: [
       {
-        label: "Research Scope",
-        text: "Data collection & analysis, bootstrapping path comparison, and research paper development.",
+        label: "Research Contribution",
+        text: "Data collection & analysis, research writing & paper development — familiar using Excel, SPSS, SmartPLS & EViews.",
       },
     ],
-    tags: ["SPSS", "SmartPLS", "EViews"],
+    tags: ["Excel", "SPSS", "SmartPLS", "EViews"],
+    images: [
+      { src: research1Img, caption: "Bootstrapping Group (Path Coefficient) — Baby Boomer vs. Gen X" },
+      { src: research2Img, caption: "Table 1 Demografi Responden (N = 306)" },
+    ],
   },
   {
     id: "ima-kpi-system",
     issueNumber: "07",
     category: "research",
     categoryLabel: "Organization Project",
-    title: "IMA Sc Quarterly KPI Dashboard",
-    clientOrContext: "IMA Sc Telkom University",
+    title: "Build KPI System — IMA Sc Telkom University",
+    clientOrContext: "IMA Sc Telkom University · 2025",
     timeframe: "2025",
-    badgeText: "40 Staff",
+    badgeText: "40 Staff · Every 3 Months",
     badgeVariant: "neutral_400",
     summary:
-      "Built a quarterly KPI dashboard system used to evaluate 40 staff members every 3 months.",
+      "Built the 2025 Dashboard KPI system for managing 40 staff members, evaluated every 3 months.",
     challenge:
-      "Six divisions needed one clear, consistent scoring system for quarterly reviews.",
+      "Six divisions (Inti, HCM, ENE, ER, MCR, Database) needed one transparent quarterly evaluation scorecard.",
     process: [
       "Structured scoring around Attendance (Presensi), Tasks (Tugas), and Peer Review.",
-      "Tracked Inti, HCM, ENE, ER, MCR, and Database teams on a 3-month cycle.",
+      "Tracked individual and division KPI scores across 40 staff members every 3 months.",
     ],
-    impactHeadline: "40 staff members · Managed every 3 months",
+    impactHeadline: "For managing 40 staff members · Managed every 3 months",
     metrics: [
-      { label: "Staff", value: "40 Members" },
-      { label: "Cadence", value: "Every 3 Months" },
+      { label: "Staff Managed", value: "40 Members" },
+      { label: "Review Cycle", value: "Every 3 Months" },
       { label: "Divisions", value: "6 Units" },
       { label: "Metrics", value: "3 Pillars" },
     ],
     copySnippets: [
       {
-        label: "System Scope",
-        text: "Quarterly KPI dashboard built for managing 40 staff members across 6 divisions.",
+        label: "Organization Impact",
+        text: "Dashboard KPI IMA Sc Telkom University 2025 — for managing 40 staff members, managed every 3 months.",
       },
     ],
-    tags: ["KPI System", "Management"],
+    tags: ["KPI System", "Management", "Dashboard"],
+    images: [
+      { src: kpiImg, caption: "Dashboard KPI IMA Sc Telkom University 2025 (40 Staff)" },
+    ],
   },
 ];
 

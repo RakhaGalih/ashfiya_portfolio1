@@ -9,6 +9,7 @@ export const COLORS = {
   cream: "#faf6f0",
   cream_alt: "#f2ebe0",
   gold: "#c99b56",
+  gold_soft: "#f7e3a8",
   white: "#fcf9f5",
   dark: "#1d1012",
   grey: "#6e5659",
