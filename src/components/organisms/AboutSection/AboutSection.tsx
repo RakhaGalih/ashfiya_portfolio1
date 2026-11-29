@@ -105,55 +105,71 @@ export function AboutSection() {
                   margin: 0,
                   fontFamily: "var(--font-serif)",
                   fontSize: isMobile ? "26px" : "38px",
-                  lineHeight: 1.38,
+                  lineHeight: 1.42,
                   color: "#1d1012",
                   fontWeight: 500,
                 }}
               >
                 “A{" "}
-                <button
-                  type="button"
+                <span
+                  role="button"
+                  tabIndex={0}
                   data-cursor="NOTE"
                   onClick={() => setActiveNote("curious")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setActiveNote("curious");
+                  }}
                   className={`${styles.phraseBtn} ${
                     activeNote === "curious" ? styles.phraseBtnActive : ""
                   }`}
                 >
                   curious
-                </button>
+                </span>
                 ,{" "}
-                <button
-                  type="button"
+                <span
+                  role="button"
+                  tabIndex={0}
                   data-cursor="NOTE"
                   onClick={() => setActiveNote("research")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setActiveNote("research");
+                  }}
                   className={`${styles.phraseBtn} ${
                     activeNote === "research" ? styles.phraseBtnActive : ""
                   }`}
                 >
                   research-driven problem solver
-                </button>{" "}
+                </span>{" "}
                 who enjoys exploring complex information,{" "}
-                <button
-                  type="button"
+                <span
+                  role="button"
+                  tabIndex={0}
                   data-cursor="NOTE"
                   onClick={() => setActiveNote("insights")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setActiveNote("insights");
+                  }}
                   className={`${styles.phraseBtn} ${
                     activeNote === "insights" ? styles.phraseBtnActive : ""
                   }`}
                 >
                   uncovering insights
-                </button>
+                </span>
                 , and translating them into{" "}
-                <button
-                  type="button"
+                <span
+                  role="button"
+                  tabIndex={0}
                   data-cursor="NOTE"
                   onClick={() => setActiveNote("stories")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setActiveNote("stories");
+                  }}
                   className={`${styles.phraseBtn} ${
                     activeNote === "stories" ? styles.phraseBtnActive : ""
                   }`}
                 >
                   meaningful stories, strategies, and solutions
-                </button>
+                </span>
                 .”
               </p>
 

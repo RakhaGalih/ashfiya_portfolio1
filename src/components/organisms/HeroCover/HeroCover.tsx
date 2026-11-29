@@ -27,7 +27,6 @@ const MARQUEE_TOKENS = [
   "23.3K F&B Engagements",
   "Top 3 Best Intern",
   "3x National Podiums",
-  "Terbang, Bebas dan Lepas",
 ];
 
 export function HeroCover({ revealed = true }: { revealed?: boolean }) {

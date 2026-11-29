@@ -15,6 +15,7 @@ export function EditorialPortfolioTemplate() {
   const [curtainLifted, setCurtainLifted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollBtnBottom, setScrollBtnBottom] = useState(24);
   const [hoverScrollBtn, setHoverScrollBtn] = useState(false);
 
   useEffect(() => {
@@ -24,8 +25,11 @@ export function EditorialPortfolioTemplate() {
       setShowScrollTop(window.scrollY > 360);
       if (docHeight <= 0) {
         setScrollProgress(0);
+        setScrollBtnBottom(24);
         return;
       }
+      const distanceFromBottom = docHeight - window.scrollY;
+      setScrollBtnBottom(Math.max(24, 110 - distanceFromBottom));
       setScrollProgress(Math.min(100, (window.scrollY / docHeight) * 100));
     };
 
@@ -74,7 +78,7 @@ export function EditorialPortfolioTemplate() {
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         style={{
           position: "fixed",
-          bottom: 24,
+          bottom: scrollBtnBottom,
           right: 24,
           zIndex: 950,
           width: 48,
