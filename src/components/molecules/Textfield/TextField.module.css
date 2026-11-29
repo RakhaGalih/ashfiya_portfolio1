@@ -1,0 +1,26 @@
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center; 
+  margin-top: 4px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 44px 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.input::after {
+  padding-right: 44px;
+}
+
+.iconButton {
+  position: absolute;
+  right: 4px;   
+  inset-block: 0; 
+  margin: auto 0;
+}

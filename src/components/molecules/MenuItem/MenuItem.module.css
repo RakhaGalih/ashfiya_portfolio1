@@ -1,0 +1,27 @@
+.menuItem {
+  display: block;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menuItem:hover {
+  background-color: rgba(0, 128, 128, 0.15); /* primary transparent */
+}
+
+.active {
+  background-color: #259C9C;
+}
+
+.active:hover {
+  background-color: #008080; 
+}
+
+.danger {
+  color: #999999;
+}
+
+.danger:hover {
+  color: #D32F2F; /* danger */
+  background-color: rgba(211, 47, 47, 0.08);
+}

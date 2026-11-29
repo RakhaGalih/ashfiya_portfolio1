@@ -1,0 +1,71 @@
+.envelopeWrap {
+  position: relative;
+  perspective: 1200px;
+}
+
+.sealedCard {
+  position: relative;
+  background: #faf6f0;
+  color: #1d1012;
+  border-radius: 12px;
+  padding: 40px 32px;
+  border: 1.5px solid #c99b56;
+  box-shadow: 12px 16px 0px #230005;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sealedCard:hover {
+  transform: translateY(-4px);
+}
+
+.envelopeFlap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(180deg, #eadfd2 0%, #faf6f0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid #cbb8b4;
+}
+
+.waxSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7a0d20, #4a000d 72%);
+  color: var(--gold);
+  border: 2px solid #c99b56;
+  font-family: var(--font-script);
+  font-size: 26px;
+  box-shadow: 0 10px 24px rgba(74, 0, 13, 0.35);
+  margin: 18px auto 14px;
+  transition: transform 0.3s ease;
+}
+
+.sealedCard:hover .waxSeal {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.unfoldedLetter {
+  background: #faf6f0;
+  color: #1d1012;
+  border-radius: 12px;
+  padding: 28px;
+  border: 1.5px solid #c99b56;
+  box-shadow: 12px 16px 0px #230005;
+  animation: clipRevealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (max-width: 768px) {
+  .sealedCard,
+  .unfoldedLetter {
+    padding: 24px 18px;
+  }
+}

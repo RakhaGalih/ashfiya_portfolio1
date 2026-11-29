@@ -1,0 +1,31 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  transition: background-color 0.2s, transform 0.1s;
+  padding: 0;
+  width: 100;
+  padding: 100;
+}
+
+/* shape */
+.rounded {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: 8px;
+}
+
+/* interaction */
+.button:hover {
+  filter: brightness(0.9);
+  background-color: rgba(11, 140, 140, 0.15);
+}
+
+.button:active {
+  transform: scale(0.95);
+}

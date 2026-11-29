@@ -1,0 +1,259 @@
+.heroWrapper {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(130, 18, 38, 0.72) 0%, rgba(74, 0, 13, 0.98) 54%, #260006 100%);
+  color: var(--cream);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: radial-gradient(var(--cream) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 22px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.navBar {
+  width: 100%;
+  border-bottom: 1px solid rgba(250, 246, 240, 0.16);
+  padding-bottom: 14px;
+}
+
+.navLink {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.22s ease, transform 0.22s ease;
+  opacity: 0.88;
+}
+
+.navLink:hover {
+  opacity: 1;
+  color: var(--gold) !important;
+  transform: translateY(-1px);
+}
+
+.coverStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 18px;
+}
+
+.scriptTitle {
+  font-family: var(--font-script);
+  font-size: clamp(3.5rem, 9.5vw, 7.6rem);
+  line-height: 0.94;
+  color: var(--cream);
+  text-align: center;
+  margin: 0;
+  font-weight: 400;
+  text-shadow:
+    0 10px 36px rgba(15, 0, 3, 0.82),
+    0 2px 10px rgba(15, 0, 3, 0.55);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scriptTitleVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portraitWrap {
+  position: relative;
+  width: min(355px, 78vw);
+  margin-top: -28px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portraitArch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 190px 190px 14px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 155, 86, 0.48);
+  box-shadow:
+    0 32px 84px rgba(12, 0, 2, 0.72),
+    inset 0 0 42px rgba(74, 0, 13, 0.45);
+  background: #120608;
+  transform: scale(1.06);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portraitArchVisible {
+  transform: scale(1);
+}
+
+.portraitVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(74, 0, 13, 0.28) 0%, transparent 28%, transparent 66%, rgba(38, 0, 6, 0.86) 100%),
+    radial-gradient(circle at 50% 42%, transparent 48%, rgba(28, 3, 8, 0.58) 100%);
+}
+
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(38, 0, 6, 0.86);
+  border: 1px solid rgba(201, 155, 86, 0.55);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+.floatingStickerLeft {
+  position: absolute;
+  left: -135px;
+  top: 38%;
+  transform: rotate(-7deg);
+  background: var(--cream);
+  color: #4a000d;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: 1px solid #d9c9ba;
+  box-shadow: 0 16px 36px rgba(10, 0, 2, 0.42);
+  max-width: 190px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.floatingStickerLeft:hover {
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: 0 22px 46px rgba(10, 0, 2, 0.55);
+}
+
+.circularSeal {
+  position: absolute;
+  right: -128px;
+  top: 26%;
+  width: 126px;
+  height: 126px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.circularSeal:hover {
+  transform: scale(1.08);
+}
+
+.circularSvg {
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 18s linear infinite;
+}
+
+.circularSealCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sassySideNote {
+  position: absolute;
+  right: -145px;
+  bottom: 22%;
+  width: 195px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  background: rgba(38, 0, 6, 0.65);
+  backdrop-filter: blur(8px);
+  transform: rotate(2deg);
+}
+
+.marqueeStrip {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: #230006;
+  border-top: 1px solid rgba(201, 155, 86, 0.38);
+  border-bottom: 1px solid rgba(201, 155, 86, 0.25);
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marqueeStrip:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 22px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.mobileMenuPanel {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(38, 0, 6, 0.96);
+  border: 1px solid rgba(250, 246, 240, 0.18);
+  animation: fadeIn 0.2s ease-out;
+}
+
+@media (max-width: 1024px) {
+  .floatingStickerLeft,
+  .circularSeal,
+  .sassySideNote {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: 16px 16px 20px;
+  }
+
+  .scriptTitle {
+    font-size: clamp(2.8rem, 12.5vw, 4.3rem);
+    white-space: normal;
+  }
+
+  .portraitWrap {
+    width: min(295px, 84vw);
+    margin-top: -16px;
+  }
+}

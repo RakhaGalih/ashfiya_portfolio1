@@ -1,0 +1,23 @@
+.priceRangeSelector {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+  padding: 10px 12px;
+  font-size: 16px;
+  background-color: #F2F5F5;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+}
+
+.hasValue {
+  color: black;
+}
+
+.noValue {
+  color: #666;
+}

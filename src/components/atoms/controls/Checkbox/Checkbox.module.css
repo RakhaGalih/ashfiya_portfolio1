@@ -1,0 +1,65 @@
+/* Wrapper */
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Hidden native checkbox */
+.input {
+  display: none;
+}
+
+/* Box */
+.box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #0f766e; /* default border */
+  border-radius: 4px;
+  background-color: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Checked state via JS inline style
+   (background & border handled in React) */
+
+
+/* Icon */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: scale(0.6);
+  opacity: 0;
+
+  transition: all 0.15s ease;
+}
+
+/* Show icon when checked
+   (pakai class helper kalau mau CSS-based) */
+.checked .icon {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Label */
+.label {
+  font-size: 14px;
+  color: #333;
+  line-height: 1;
+}
+
+/* Disabled */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

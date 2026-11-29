@@ -1,0 +1,9 @@
+.icon {
+  display: block;
+  line-height: 1;
+}
+
+.icon path {
+  fill: inherit;
+  stroke: unset;
+}

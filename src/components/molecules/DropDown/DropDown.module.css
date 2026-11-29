@@ -1,0 +1,55 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+
+.select {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+  outline: none;
+  font-size: 16px;
+  transition: border-color 0.2s;
+  background-color: transparent;
+  color: black;
+  appearance: none; /* hide default arrow */
+  cursor: pointer;
+  padding-right: 36px;
+}
+
+.select option:checked {
+  background-color: #6aa7a7;
+  color: white;
+}
+
+/* size */
+.sm {
+  padding: 6px 8px;
+}
+.md {
+  padding: 10px 12px;
+}
+.lg {
+  padding: 14px 16px;
+}
+
+/* focus */
+.select:focus {
+  border-color: #0b8c8c;
+}
+
+.error {
+  border-color: #e53935;
+}
+
+/* custom arrow */
+.arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 12px;
+  color: #666;
+}

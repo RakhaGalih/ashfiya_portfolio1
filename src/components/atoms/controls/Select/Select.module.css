@@ -1,0 +1,37 @@
+.selectWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.selectLabel {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.selectInput {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 0 12px;
+  font-size: 14px;
+  background: #f3f4f6;
+  outline: none;
+  transition: 0.2s;
+}
+
+.selectInput:focus {
+  border-color: #0f766e;
+  background: white;
+}
+
+.selectError {
+  border-color: #dc2626;
+}
+
+.selectErrorText {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+}

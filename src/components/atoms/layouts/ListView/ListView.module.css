@@ -1,0 +1,24 @@
+.listView {
+  width: 100%;
+  height: 100%;
+}
+
+/* Vertical */
+.vertical {
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Horizontal */
+.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.item {
+  flex-shrink: 0; /* penting buat horizontal */
+}

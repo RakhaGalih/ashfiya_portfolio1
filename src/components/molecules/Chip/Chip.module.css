@@ -1,0 +1,35 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s ease;
+  cursor: default;
+  border: 1px solid var(--neutral-300);
+}
+
+.chipDefault {
+  background: var(--neutral-200);
+  color: var(--dark);
+}
+
+.chipPrimary {
+  background: var(--primary);
+  color: white;
+}
+
+.chipRemove {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+.chip:active {
+  scale: 0.9;
+}
